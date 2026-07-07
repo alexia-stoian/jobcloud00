@@ -70,13 +70,21 @@ Plans:
   3. Walking and empty placeholder sections are excluded from the distinct-mode count.
   4. A degenerate 1-mode/5-hour option does not outrank a 2-mode/70-min option (the duration guardrail holds).
 
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
 
-- [ ] 02-01: `lib/scoring/modes.ts` — category→mode table + `extractModes` (walk/empty excluded)
-- [ ] 02-02: `lib/scoring/rank.ts` — blended score with duration guardrail + `rankConnections`
-- [ ] 02-03: Unit tests: all-rail, walk-only-connector, degenerate-slow cases
+**Wave 1**
+
+- [ ] 02-01-PLAN.md — `lib/scoring/modes.ts`: data-driven category→mode table + `classifySection`/`countDistinctTypes`/`extractModes` (walk & empty excluded; WALK tagged) (RANK-02)
+
+**Wave 2** *(blocked on Wave 1)*
+
+- [ ] 02-02-PLAN.md — `lib/scoring/rank.ts`: connection-duration derivation + `(10×distinctTypes)+durationMinutes` score with guardrail + `rankConnections` → `{ best, all }` with per-trip breakdown + tiebreak (RANK-01)
+
+**Wave 3** *(blocked on Wave 2)*
+
+- [ ] 02-03-PLAN.md — End-to-end fixture tests mapping SC1–SC4 + unknown→OTHER, plus a degenerate slow-1-mode-vs-fast-2-mode guardrail fixture (RANK-01, RANK-02)
 
 ### Phase 3: Search UI + Autocomplete
 
@@ -152,7 +160,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Project Scaffold + Typed API Client | 3/3 | Complete    | 2026-07-07 |
-| 2. Ranking / Scoring Core | 0/TBD | Not started | - |
+| 2. Ranking / Scoring Core | 0/3 | Not started | - |
 | 3. Search UI + Autocomplete | 0/TBD | Not started | - |
 | 4. Results UI (ranked list + expandable legs) | 0/TBD | Not started | - |
 | 5. Resilience + Ship | 0/TBD | Not started | - |
