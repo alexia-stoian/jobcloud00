@@ -15,6 +15,7 @@ necessarily underpin the UI that follows.
 ## Phases
 
 **Phase Numbering:**
+
 - Integer phases (1, 2, 3): Planned milestone work
 - Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
 
@@ -29,89 +30,116 @@ Decimal phases appear between their surrounding integers in numeric order.
 ## Phase Details
 
 ### Phase 1: Project Scaffold + Typed API Client
+
 **Goal**: Establish a working, typed, rate-limit-aware network seam over transport.opendata.ch (locations + connections) plus a correct duration/time core, so all later phases build on trustworthy data.
 **Mode:** mvp
 **Depends on**: Nothing (first phase)
 **Requirements**: RESIL-02
 **Success Criteria** (what must be TRUE):
+
   1. A location lookup with a partial name (e.g. "Zür") returns typed station suggestions from the live API, with all params URL-encoded.
   2. A connections lookup returns typed journey DTOs whose durations are computed from epoch timestamps (no NaN from the `"00d01:55:00"` string).
   3. Repeated identical requests are served from cache rather than re-hitting the API, keeping usage under the daily quota.
   4. Malformed or failed responses surface as a typed `ApiError` instead of crashing.
+
 **Plans**: 3 plans
 
 Plans:
+**Wave 1**
+
 - [ ] 01-01-PLAN.md — Scaffold app/ (Vite + React 19 + TS strict + Tailwind v4), configure TanStack Query provider + MSW/Vitest harness, prove caching foundation (RESIL-02)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
 - [ ] 01-02-PLAN.md — Typed API edge: ApiError + encoded request wrapper, hand-written Zod DTO schemas, locations() + connections()
+
+**Wave 3** *(blocked on Wave 2 completion)*
+
 - [ ] 01-03-PLAN.md — Pure lib/time/ duration core (epoch timestamps, Europe/Zurich, colon-less offset) + real captured API fixtures served via MSW
 
 ### Phase 2: Ranking / Scoring Core
+
 **Goal**: Deliver the pure, React-free ranking engine that sorts connections by fewest distinct transport types with duration as the blend/tiebreaker, validated against captured fixtures.
 **Mode:** mvp
 **Depends on**: Phase 1
 **Requirements**: RANK-01, RANK-02
 **Success Criteria** (what must be TRUE):
+
   1. Given captured API fixtures, connections are returned sorted with the fewest-distinct-mode journey first and duration breaking ties.
   2. An all-rail IC→IR→S journey is counted as 1 transport type, not 3, via a data-driven category→mode table.
   3. Walking and empty placeholder sections are excluded from the distinct-mode count.
   4. A degenerate 1-mode/5-hour option does not outrank a 2-mode/70-min option (the duration guardrail holds).
+
 **Plans**: TBD
 
 Plans:
+
 - [ ] 02-01: `lib/scoring/modes.ts` — category→mode table + `extractModes` (walk/empty excluded)
 - [ ] 02-02: `lib/scoring/rank.ts` — blended score with duration guardrail + `rankConnections`
 - [ ] 02-03: Unit tests: all-rail, walk-only-connector, degenerate-slow cases
 
 ### Phase 3: Search UI + Autocomplete
+
 **Goal**: Users can specify a journey — start, destination, when, and direction — through a validated, autocomplete-driven form that submits real searches.
 **Mode:** mvp
 **Depends on**: Phase 2
 **Requirements**: SEARCH-01, SEARCH-02, SEARCH-03, SEARCH-04, SEARCH-05, SEARCH-06
 **Success Criteria** (what must be TRUE):
+
   1. User types a partial station name into start or destination and sees debounced autocomplete suggestions; selecting one stores the stable station id (not free text).
   2. User can swap start and destination with a single action.
   3. User can pick a date and time (defaulting to now) and toggle between "Leave at" and "Arrive by".
   4. Submitting with empty or identical start/destination is blocked with a validation message; a valid submit triggers a search.
+
 **Plans**: TBD
 **UI hint**: yes
 
 Plans:
+
 - [ ] 03-01: `useStationAutocomplete` (TanStack Query, debounce + cancel) + StationInput combobox (keyboard/ARIA)
 - [ ] 03-02: DateTimePicker (default now), Leave/Arrive toggle, swap button
 - [ ] 03-03: Form `useReducer` state + validation (both fields, from ≠ to) + submit wiring
 
 ### Phase 4: Results UI (ranked list + expandable legs)
+
 **Goal**: Users can see and trust the ranked connections — the simplest option first, clearly labelled, with full per-leg detail on demand.
 **Mode:** mvp
 **Depends on**: Phase 3
 **Requirements**: RESULT-01, RESULT-02, RESULT-03, RANK-03
 **Success Criteria** (what must be TRUE):
+
   1. User sees a ranked list of connection options with the best (recommended) option first.
   2. The rank-1 option is visually marked as the "Simplest" choice with a distinct-mode count.
   3. Each option summarizes departure/arrival times, total duration, number of changes, and the transport modes involved with mode icons.
   4. Clicking a connection expands it to reveal each leg (stops, times, line/mode per leg, and walking segments, with platform when present).
+
 **Plans**: TBD
 **UI hint**: yes
 
 Plans:
+
 - [ ] 04-01: `useConnections` (fetch + memoized rank) + ResultsList
 - [ ] 04-02: ConnectionCard (summary, "Simplest" badge, distinct-mode icon group) + ModeIcon mapping
 - [ ] 04-03: LegList expandable per-leg detail (walking segments, platform/Gleis) + responsive layout
 
 ### Phase 5: Resilience + Ship
+
 **Goal**: The app degrades gracefully across every non-happy path and is deployed as static assets at a public URL.
 **Mode:** mvp
 **Depends on**: Phase 4
 **Requirements**: RESIL-01
 **Success Criteria** (what must be TRUE):
+
   1. User sees a distinct loading/skeleton state while a search runs.
   2. Empty / no-connections-found state is shown distinctly from an error state (empty ≠ error, including 200-with-null resolution).
   3. Network, 4xx/5xx, and 429/quota errors show a friendly message with a retry affordance.
   4. The app builds to static output and loads at a public deployed URL.
+
 **Plans**: TBD
 **UI hint**: yes
 
 Plans:
+
 - [ ] 05-01: Loading/skeleton + empty vs no-connection vs unresolved-input states
 - [ ] 05-02: Error handling (network vs 4xx/5xx/429 with backoff + retry) + ranking explanation micro-copy
 - [ ] 05-03: Static build + Netlify/Vercel deploy
