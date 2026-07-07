@@ -31,7 +31,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Resilience
 
 - [ ] **RESIL-01**: App shows distinct loading, empty (no connections found), and error states
-- [ ] **RESIL-02**: App shapes requests to respect the API rate limit (debounced autocomplete + response caching)
+- [x] **RESIL-02**: App shapes requests to respect the API rate limit (debounced autocomplete + response caching)
 
 ## v2 Requirements
 
@@ -82,9 +82,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | RESULT-02 | Phase 4 | Pending |
 | RESULT-03 | Phase 4 | Pending |
 | RESIL-01 | Phase 5 | Pending |
-| RESIL-02 | Phase 1 | Pending |
+| RESIL-02 | Phase 1 | Complete |
 
 **Coverage:**
+
 - v1 requirements: 14 total
 - Mapped to phases: 14 ✓
 - Unmapped: 0

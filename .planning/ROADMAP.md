@@ -21,7 +21,7 @@ necessarily underpin the UI that follows.
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Project Scaffold + Typed API Client** - Vite/React/TS scaffold, rate-limit-aware typed API edge, and duration/time core
+- [x] **Phase 1: Project Scaffold + Typed API Client** - Vite/React/TS scaffold, rate-limit-aware typed API edge, and duration/time core (completed 2026-07-07)
 - [ ] **Phase 2: Ranking / Scoring Core** - Pure, test-first fewest-distinct-modes ranking with duration guardrail
 - [ ] **Phase 3: Search UI + Autocomplete** - Station autocomplete, swap, date/time, Leave/Arrive toggle, validation
 - [ ] **Phase 4: Results UI (ranked list + expandable legs)** - Ranked cards with "Simplest" badge, mode icons, and per-leg detail
@@ -47,15 +47,15 @@ Decimal phases appear between their surrounding integers in numeric order.
 Plans:
 **Wave 1**
 
-- [ ] 01-01-PLAN.md — Scaffold app/ (Vite + React 19 + TS strict + Tailwind v4), configure TanStack Query provider + MSW/Vitest harness, prove caching foundation (RESIL-02)
+- [x] 01-01-PLAN.md — Scaffold app/ (Vite + React 19 + TS strict + Tailwind v4), configure TanStack Query provider + MSW/Vitest harness, prove caching foundation (RESIL-02)
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 01-02-PLAN.md — Typed API edge: ApiError + encoded request wrapper, hand-written Zod DTO schemas, locations() + connections()
+- [x] 01-02-PLAN.md — Typed API edge: ApiError + encoded request wrapper, hand-written Zod DTO schemas, locations() + connections()
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
-- [ ] 01-03-PLAN.md — Pure lib/time/ duration core (epoch timestamps, Europe/Zurich, colon-less offset) + real captured API fixtures served via MSW
+- [x] 01-03-PLAN.md — Pure lib/time/ duration core (epoch timestamps, Europe/Zurich, colon-less offset) + real captured API fixtures served via MSW
 
 ### Phase 2: Ranking / Scoring Core
 
@@ -151,7 +151,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Project Scaffold + Typed API Client | 0/3 | Not started | - |
+| 1. Project Scaffold + Typed API Client | 3/3 | Complete    | 2026-07-07 |
 | 2. Ranking / Scoring Core | 0/TBD | Not started | - |
 | 3. Search UI + Autocomplete | 0/TBD | Not started | - |
 | 4. Results UI (ranked list + expandable legs) | 0/TBD | Not started | - |
