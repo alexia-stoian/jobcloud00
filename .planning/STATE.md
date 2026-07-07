@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: 2
-current_phase_name: Ranking / Scoring Core
-status: complete
-stopped_at: Phase 2 (Scoring Core) executed and verified passed — 116 tests, tsc/eslint clean
-last_updated: "2026-07-07T17:38:00.000Z"
+current_phase: 4
+current_phase_name: Results UI (ranked list + expandable legs)
+status: planning
+stopped_at: Phase 4 CONTEXT + UI-SPEC (approved) + RESEARCH done — next step is spawning gsd-planner to write 04-01..04-04 PLAN.md
+last_updated: "2026-07-07T18:00:00.000Z"
 last_activity: 2026-07-07
-last_activity_desc: Phase 2 executed & verified passed (9/9 must-haves); Phases 2+3 both done
+last_activity_desc: Phase 4 discussed, UI-SPEC approved (6/6), research complete; paused before planning
 progress:
   total_phases: 5
   completed_phases: 3
@@ -89,5 +89,6 @@ Items acknowledged and carried forward from previous milestone close:
 ## Session Continuity
 
 Last session: 2026-07-07
-Stopped at: ROADMAP.md and STATE.md created; REQUIREMENTS.md traceability updated
-Resume file: None
+Stopped at: Phase 4 planning — CONTEXT, approved UI-SPEC (6/6), and RESEARCH all done. Paused BEFORE spawning gsd-planner.
+Resume: run `/gsd-plan-phase 4` (or resume the plan-phase workflow) — it will detect existing CONTEXT/UI-SPEC/RESEARCH and go straight to spawning gsd-planner → gsd-plan-checker to produce 04-01..04-04 PLAN.md. Then `/gsd-execute-phase 4`.
+Resume file: .planning/phases/04-results-ui-ranked-list-expandable-legs/04-RESEARCH.md
