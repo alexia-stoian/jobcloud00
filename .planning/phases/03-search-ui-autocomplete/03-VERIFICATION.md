@@ -1,14 +1,11 @@
 ---
 phase: 03-search-ui-autocomplete
 verified: 2026-07-07T17:22:53Z
-status: human_needed
+status: passed
 score: 11/11 must-haves verified
 behavior_unverified: 0
 overrides_applied: 0
-human_verification:
-  - test: "Run `cd app; npm run dev`, open the printed localhost URL, and visually inspect the search bar."
-    expected: "A persistent Swiss/SBB-style top bar: white surface, Swiss-red (#EB0000) SwissRoute wordmark + Search button, clean typography and generous whitespace; From/To fields with the ⇅ swap between them, a native date/time input, and a Leave at | Arrive by segmented toggle. The bar stays pinned (sticky) at the top when the debug results render below."
-    why_human: "D-01 (persistent-while-browsing layout) and D-02 (Swiss/SBB visual direction) are aesthetic/UX qualities. Structure is code-verified (sticky top-0, #EB0000 accents, composed controls), but visual quality and the 'stays visible while browsing' feel cannot be programmatically confirmed — and full browsing arrives with Phase 4's results UI."
+human_verification_confirmed: 2026-07-07T17:28:00Z  # user confirmed visual UX "looks good"
 ---
 
 # Phase 3: Search UI + Autocomplete Verification Report
