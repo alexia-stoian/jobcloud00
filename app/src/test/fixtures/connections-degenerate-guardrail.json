@@ -1,0 +1,146 @@
+{
+  "from": { "id": "8500000", "name": "Alpha", "coordinate": null },
+  "to": { "id": "8500001", "name": "Omega", "coordinate": null },
+  "connections": [
+    {
+      "from": {
+        "station": { "id": "8500000", "name": "Alpha", "coordinate": null },
+        "departure": "2026-07-07T08:00:00+0200",
+        "arrival": null,
+        "departureTimestamp": 1783000000,
+        "arrivalTimestamp": null,
+        "delay": null,
+        "platform": "1"
+      },
+      "to": {
+        "station": { "id": "8500001", "name": "Omega", "coordinate": null },
+        "departure": null,
+        "arrival": "2026-07-07T13:00:00+0200",
+        "departureTimestamp": null,
+        "arrivalTimestamp": 1783018000,
+        "delay": null,
+        "platform": "2"
+      },
+      "duration": "00d05:00:00",
+      "transfers": 0,
+      "products": ["IC 1"],
+      "sections": [
+        {
+          "journey": {
+            "name": "000001",
+            "category": "IC",
+            "categoryCode": null,
+            "number": "1",
+            "operator": "SBB",
+            "to": "Omega",
+            "passList": []
+          },
+          "walk": null,
+          "departure": {
+            "station": { "id": "8500000", "name": "Alpha", "coordinate": null },
+            "departure": "2026-07-07T08:00:00+0200",
+            "arrival": null,
+            "departureTimestamp": 1783000000,
+            "arrivalTimestamp": null,
+            "delay": null,
+            "platform": "1"
+          },
+          "arrival": {
+            "station": { "id": "8500001", "name": "Omega", "coordinate": null },
+            "departure": null,
+            "arrival": "2026-07-07T13:00:00+0200",
+            "departureTimestamp": null,
+            "arrivalTimestamp": 1783018000,
+            "delay": null,
+            "platform": "2"
+          }
+        }
+      ]
+    },
+    {
+      "from": {
+        "station": { "id": "8500000", "name": "Alpha", "coordinate": null },
+        "departure": "2026-07-07T08:00:00+0200",
+        "arrival": null,
+        "departureTimestamp": 1783000000,
+        "arrivalTimestamp": null,
+        "delay": null,
+        "platform": "3"
+      },
+      "to": {
+        "station": { "id": "8500001", "name": "Omega", "coordinate": null },
+        "departure": null,
+        "arrival": "2026-07-07T09:10:00+0200",
+        "departureTimestamp": null,
+        "arrivalTimestamp": 1783004200,
+        "delay": null,
+        "platform": "4"
+      },
+      "duration": "00d01:10:00",
+      "transfers": 1,
+      "products": ["IR 2", "B"],
+      "sections": [
+        {
+          "journey": {
+            "name": "000002",
+            "category": "IR",
+            "categoryCode": null,
+            "number": "2",
+            "operator": "SBB",
+            "to": "Mid",
+            "passList": []
+          },
+          "walk": null,
+          "departure": {
+            "station": { "id": "8500000", "name": "Alpha", "coordinate": null },
+            "departure": "2026-07-07T08:00:00+0200",
+            "arrival": null,
+            "departureTimestamp": 1783000000,
+            "arrivalTimestamp": null,
+            "delay": null,
+            "platform": "3"
+          },
+          "arrival": {
+            "station": { "id": "8500002", "name": "Mid", "coordinate": null },
+            "departure": null,
+            "arrival": "2026-07-07T08:30:00+0200",
+            "departureTimestamp": null,
+            "arrivalTimestamp": 1783001800,
+            "delay": null,
+            "platform": "5"
+          }
+        },
+        {
+          "journey": {
+            "name": "838275",
+            "category": "B",
+            "categoryCode": null,
+            "number": "10",
+            "operator": "PAG",
+            "to": "Omega",
+            "passList": []
+          },
+          "walk": null,
+          "departure": {
+            "station": { "id": "8500002", "name": "Mid", "coordinate": null },
+            "departure": "2026-07-07T08:32:00+0200",
+            "arrival": "2026-07-07T08:30:00+0200",
+            "departureTimestamp": 1783001920,
+            "arrivalTimestamp": 1783001800,
+            "delay": null,
+            "platform": "M"
+          },
+          "arrival": {
+            "station": { "id": "8500001", "name": "Omega", "coordinate": null },
+            "departure": null,
+            "arrival": "2026-07-07T09:10:00+0200",
+            "departureTimestamp": null,
+            "arrivalTimestamp": 1783004200,
+            "delay": null,
+            "platform": "4"
+          }
+        }
+      ]
+    }
+  ]
+}

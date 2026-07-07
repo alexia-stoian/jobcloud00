@@ -13,7 +13,6 @@
 
 import type { Connection, Section } from '../../api/types.ts'
 import {
-  DURATION_UNAVAILABLE,
   computeDurationMinutes,
   parseDurationString,
 } from '../time/duration.ts'
