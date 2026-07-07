@@ -101,14 +101,19 @@ Plans:
   3. User can pick a date and time (defaulting to now) and toggle between "Leave at" and "Arrive by".
   4. Submitting with empty or identical start/destination is blocked with a validation message; a valid submit triggers a search.
 
-**Plans**: TBD
+**Plans**: 3 plans
 **UI hint**: yes
 
 Plans:
 
-- [ ] 03-01: `useStationAutocomplete` (TanStack Query, debounce + cancel) + StationInput combobox (keyboard/ARIA)
-- [ ] 03-02: DateTimePicker (default now), Leave/Arrive toggle, swap button
-- [ ] 03-03: Form `useReducer` state + validation (both fields, from ≠ to) + submit wiring
+**Wave 1**
+
+- [ ] 03-01-PLAN.md — `useStationAutocomplete` (TanStack Query debounce 300ms/min-2-chars) + accessible `StationInput` combobox with inline states + id-on-select (SEARCH-01, SEARCH-02)
+- [ ] 03-02-PLAN.md — `DateTimePicker` (native, defaults to now) + `LeaveArriveToggle` segmented radiogroup + circular `SwapButton` (SEARCH-03, SEARCH-04, SEARCH-05)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
+- [ ] 03-03-PLAN.md — `searchReducer` (useReducer) + `SearchBar` assembly with on-submit validation + disabled-until-valid Search + throwaway `DebugResults` panel + App mount (SEARCH-06)
 
 ### Phase 4: Results UI (ranked list + expandable legs)
 
