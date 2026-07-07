@@ -38,12 +38,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. A connections lookup returns typed journey DTOs whose durations are computed from epoch timestamps (no NaN from the `"00d01:55:00"` string).
   3. Repeated identical requests are served from cache rather than re-hitting the API, keeping usage under the daily quota.
   4. Malformed or failed responses surface as a typed `ApiError` instead of crashing.
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 01-01: Scaffold Vite + React 19 + TS (strict) + Tailwind v4; TanStack Query provider
-- [ ] 01-02: `api/client.ts` with `ApiError`, encoded params, `locations()` + `connections()`, Zod DTO schemas
-- [ ] 01-03: `lib/time/` duration + timestamp parsing; MSW fixtures captured from the real API
+- [ ] 01-01-PLAN.md — Scaffold app/ (Vite + React 19 + TS strict + Tailwind v4), configure TanStack Query provider + MSW/Vitest harness, prove caching foundation (RESIL-02)
+- [ ] 01-02-PLAN.md — Typed API edge: ApiError + encoded request wrapper, hand-written Zod DTO schemas, locations() + connections()
+- [ ] 01-03-PLAN.md — Pure lib/time/ duration core (epoch timestamps, Europe/Zurich, colon-less offset) + real captured API fixtures served via MSW
 
 ### Phase 2: Ranking / Scoring Core
 **Goal**: Deliver the pure, React-free ranking engine that sorts connections by fewest distinct transport types with duration as the blend/tiebreaker, validated against captured fixtures.
@@ -123,7 +123,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Project Scaffold + Typed API Client | 0/TBD | Not started | - |
+| 1. Project Scaffold + Typed API Client | 0/3 | Not started | - |
 | 2. Ranking / Scoring Core | 0/TBD | Not started | - |
 | 3. Search UI + Autocomplete | 0/TBD | Not started | - |
 | 4. Results UI (ranked list + expandable legs) | 0/TBD | Not started | - |
