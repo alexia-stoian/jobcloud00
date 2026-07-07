@@ -78,15 +78,15 @@ Plans:
 
 **Wave 1**
 
-- [ ] 02-01-PLAN.md — `lib/scoring/modes.ts`: data-driven category→mode table + `classifySection`/`countDistinctTypes`/`extractModes` (walk & empty excluded; WALK tagged) (RANK-02)
+- [x] 02-01-PLAN.md — `lib/scoring/modes.ts`: data-driven category→mode table + `classifySection`/`countDistinctTypes`/`extractModes` (walk & empty excluded; WALK tagged) (RANK-02)
 
 **Wave 2** *(blocked on Wave 1)*
 
-- [ ] 02-02-PLAN.md — `lib/scoring/rank.ts`: connection-duration derivation + `(10×distinctTypes)+durationMinutes` score with guardrail + `rankConnections` → `{ best, all }` with per-trip breakdown + tiebreak (RANK-01)
+- [x] 02-02-PLAN.md — `lib/scoring/rank.ts`: connection-duration derivation + `(10×distinctTypes)+durationMinutes` score with guardrail + `rankConnections` → `{ best, all }` with per-trip breakdown + tiebreak (RANK-01)
 
 **Wave 3** *(blocked on Wave 2)*
 
-- [ ] 02-03-PLAN.md — End-to-end fixture tests mapping SC1–SC4 + unknown→OTHER, plus a degenerate slow-1-mode-vs-fast-2-mode guardrail fixture (RANK-01, RANK-02)
+- [x] 02-03-PLAN.md — End-to-end fixture tests mapping SC1–SC4 + unknown→OTHER, plus a degenerate slow-1-mode-vs-fast-2-mode guardrail fixture (RANK-01, RANK-02)
 
 ### Phase 3: Search UI + Autocomplete
 

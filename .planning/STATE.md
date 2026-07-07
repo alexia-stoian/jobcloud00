@@ -2,19 +2,19 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: 3
-current_phase_name: Search UI + Autocomplete
+current_phase: 2
+current_phase_name: Ranking / Scoring Core
 status: complete
-stopped_at: Phase 3 (Search UI) executed and fully verified — visual UX confirmed by user
-last_updated: "2026-07-07T17:25:00.000Z"
+stopped_at: Phase 2 (Scoring Core) executed and verified passed — 116 tests, tsc/eslint clean
+last_updated: "2026-07-07T17:38:00.000Z"
 last_activity: 2026-07-07
-last_activity_desc: Phase 3 executed, all 80 tests pass, verified 11/11 must-haves (human_needed for visual UX)
+last_activity_desc: Phase 2 executed & verified passed (9/9 must-haves); Phases 2+3 both done
 progress:
   total_phases: 5
-  completed_phases: 2
-  total_plans: 6
-  completed_plans: 6
-  percent: 40
+  completed_phases: 3
+  total_plans: 9
+  completed_plans: 9
+  percent: 60
 ---
 
 # Project State
@@ -24,16 +24,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-07-07)
 
 **Core value:** Given a start, destination, date, and time, surface the connection that best balances simplicity (fewest different modes of transport) with travel time — automatically.
-**Current focus:** Phase 3 — Search UI + Autocomplete (built before Phase 2 for an interactive checkpoint)
+**Current focus:** Phases 2 (Scoring Core) & 3 (Search UI) both complete — Phase 4 (Results UI) is next
 
 ## Current Position
 
-Phase: 3 of 5 (Search UI + Autocomplete) — executed & verified
-Plan: All 3 plans complete (03-01, 03-02, 03-03)
-Status: Verified (human_needed — visual UX confirmation pending)
-Last activity: 2026-07-07 — Phase 3 executed, 80 tests pass, verified 11/11 must-haves
+Phase: 2 of 5 (Ranking / Scoring Core) — executed & verified passed
+Plan: All 3 plans complete (02-01, 02-02, 02-03)
+Status: Verified passed (9/9 must-haves; pure logic, no human items). Phase 3 also complete.
+Last activity: 2026-07-07 — Phase 2 executed, 116 tests pass, verified passed
 
-Progress: [████░░░░░░] 40%
+Progress: [██████░░░░] 60%
 
 ## Performance Metrics
 
