@@ -1,0 +1,94 @@
+# Requirements: SwissRoute — Multimodal Route Finder
+
+**Defined:** 2026-07-07
+**Core Value:** Given a start, destination, date, and time, surface the connection that best balances simplicity (fewest different modes of transport) with travel time — automatically.
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Search & Input
+
+- [ ] **SEARCH-01**: User can enter a start place and receive autocomplete station/stop suggestions from the API
+- [ ] **SEARCH-02**: User can enter a destination and receive autocomplete station/stop suggestions
+- [ ] **SEARCH-03**: User can swap start and destination with a single action
+- [ ] **SEARCH-04**: User can pick a date and time for the journey (defaults to now)
+- [ ] **SEARCH-05**: User can toggle whether the chosen time means "Leave at" (departure) or "Arrive by" (arrival)
+- [ ] **SEARCH-06**: User can submit a search and see results, with validation preventing empty/invalid submissions
+
+### Ranking
+
+- [ ] **RANK-01**: App ranks connections using a fixed formula that minimizes the number of distinct transport types, with travel duration as the blend/tiebreaker
+- [ ] **RANK-02**: App normalizes API category codes into transport types (e.g. IC/IR/S → train) and excludes walking legs from the distinct-mode count
+- [ ] **RANK-03**: The recommended (rank-1) option is visually marked as the "Simplest" choice
+
+### Results
+
+- [ ] **RESULT-01**: User sees a ranked list of connection options with the best option first
+- [ ] **RESULT-02**: Each option summarizes departure/arrival times, total duration, number of changes, and the transport modes involved (with mode icons)
+- [ ] **RESULT-03**: User can click a connection to expand it and see each individual leg (stops, departure/arrival times, line/mode per leg, and walking segments)
+
+### Resilience
+
+- [ ] **RESIL-01**: App shows distinct loading, empty (no connections found), and error states
+- [ ] **RESIL-02**: App shapes requests to respect the API rate limit (debounced autocomplete + response caching)
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### Convenience
+
+- **CONV-01**: User can save favorite routes/stations (browser local storage)
+- **CONV-02**: User sees recent searches for quick re-run
+- **CONV-03**: User can page through earlier/later connections
+
+### Insight
+
+- **INSIGHT-01**: User can see the pure-fastest route alongside the recommended one ("+N min vs fastest" honesty delta)
+- **INSIGHT-02**: User sees an interactive map of the selected route
+
+## Out of Scope
+
+Explicitly excluded. Documented to prevent scope creep.
+
+| Feature | Reason |
+|---------|--------|
+| User accounts / authentication | MVP is a stateless public tool; no login needed |
+| Backend server | Official API is CORS-enabled and called directly from the browser |
+| User-facing speed/simplicity weight slider | Contradicts the fixed-formula decision; app decides automatically |
+| Ticketing, fares, purchasing | Outside the API's routing/timetable scope |
+| Non-Swiss / international journeys | Data source is Swiss public transport |
+| Real-time occupancy & live disruption alerts | Deferred; adds complexity beyond core value |
+| Native mobile apps | Web-first (responsive) only |
+| Multi-language (i18n) UI | Deferred; single-language UI for MVP |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| SEARCH-01 | TBD | Pending |
+| SEARCH-02 | TBD | Pending |
+| SEARCH-03 | TBD | Pending |
+| SEARCH-04 | TBD | Pending |
+| SEARCH-05 | TBD | Pending |
+| SEARCH-06 | TBD | Pending |
+| RANK-01 | TBD | Pending |
+| RANK-02 | TBD | Pending |
+| RANK-03 | TBD | Pending |
+| RESULT-01 | TBD | Pending |
+| RESULT-02 | TBD | Pending |
+| RESULT-03 | TBD | Pending |
+| RESIL-01 | TBD | Pending |
+| RESIL-02 | TBD | Pending |
+
+**Coverage:**
+- v1 requirements: 14 total
+- Mapped to phases: 0 (populated during roadmap creation)
+- Unmapped: 14 ⚠️
+
+---
+*Requirements defined: 2026-07-07*
+*Last updated: 2026-07-07 after initial definition*
