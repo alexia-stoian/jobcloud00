@@ -108,12 +108,12 @@ Plans:
 
 **Wave 1**
 
-- [ ] 03-01-PLAN.md — `useStationAutocomplete` (TanStack Query debounce 300ms/min-2-chars) + accessible `StationInput` combobox with inline states + id-on-select (SEARCH-01, SEARCH-02)
-- [ ] 03-02-PLAN.md — `DateTimePicker` (native, defaults to now) + `LeaveArriveToggle` segmented radiogroup + circular `SwapButton` (SEARCH-03, SEARCH-04, SEARCH-05)
+- [x] 03-01-PLAN.md — `useStationAutocomplete` (TanStack Query debounce 300ms/min-2-chars) + accessible `StationInput` combobox with inline states + id-on-select (SEARCH-01, SEARCH-02)
+- [x] 03-02-PLAN.md — `DateTimePicker` (native, defaults to now) + `LeaveArriveToggle` segmented radiogroup + circular `SwapButton` (SEARCH-03, SEARCH-04, SEARCH-05)
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 03-03-PLAN.md — `searchReducer` (useReducer) + `SearchBar` assembly with on-submit validation + disabled-until-valid Search + throwaway `DebugResults` panel + App mount (SEARCH-06)
+- [x] 03-03-PLAN.md — `searchReducer` (useReducer) + `SearchBar` assembly with on-submit validation + disabled-until-valid Search + throwaway `DebugResults` panel + App mount (SEARCH-06)
 
 ### Phase 4: Results UI (ranked list + expandable legs)
 
