@@ -84,15 +84,15 @@ Which phases cover which requirements. Updated during roadmap creation.
 | RESULT-02 | Phase 4 | Pending |
 | RESULT-03 | Phase 4 | Pending |
 | RESULT-04 | Phase 4 | Pending |
-| RESULT-05 | TBD (data-fetching + results UI) | Pending |
+| RESULT-05 | Phase 4 | Pending |
 | RESIL-01 | Phase 5 | Pending |
 | RESIL-02 | Phase 1 | Complete |
 
 **Coverage:**
 
 - v1 requirements: 16 total
-- Mapped to phases: 15 (RESULT-05 pending phase placement)
-- Unmapped: 1 (RESULT-05 — needs a data-fetching/pagination phase for the ±12h window)
+- Mapped to phases: 16 (all v1 requirements mapped)
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-07-07*

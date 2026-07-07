@@ -117,25 +117,27 @@ Plans:
 
 ### Phase 4: Results UI (ranked list + expandable legs)
 
-**Goal**: Users can see and trust the ranked connections — the simplest option first, clearly labelled, with full per-leg detail on demand.
+**Goal**: Users can see and trust the ranked connections — the simplest option first, clearly labelled, browsable across a ±12h window (SBB-style), with full per-leg detail in a master-detail panel on demand.
 **Mode:** mvp
 **Depends on**: Phase 3, Phase 2
-**Requirements**: RESULT-01, RESULT-02, RESULT-03, RANK-03
+**Requirements**: RESULT-01, RESULT-02, RESULT-03, RESULT-04, RESULT-05, RANK-03
 **Success Criteria** (what must be TRUE):
 
   1. User sees a ranked list of connection options with the best (recommended) option first.
   2. The rank-1 option is visually marked as the "Simplest" choice with a distinct-mode count.
   3. Each option summarizes departure/arrival times, total duration, number of changes, and the transport modes involved with mode icons.
-  4. Clicking a connection expands it to reveal each leg (stops, times, line/mode per leg, and walking segments, with platform when present).
+  4. Clicking a connection opens a master-detail panel (list left, detail right) revealing each leg (stops, times, line/mode per leg, and walking segments with durations, platform when present).
+  5. App fetches and displays trips spanning a ±12h window around the requested time (SBB-style earlier/later browsing); one global best trip (best score across the whole window) is highlighted, while all trips are listed chronologically.
 
 **Plans**: TBD
 **UI hint**: yes
 
 Plans:
 
-- [ ] 04-01: `useConnections` (fetch + memoized rank) + ResultsList
-- [ ] 04-02: ConnectionCard (summary, "Simplest" badge, distinct-mode icon group) + ModeIcon mapping
-- [ ] 04-03: LegList expandable per-leg detail (walking segments, platform/Gleis) + responsive layout
+- [ ] 04-01: `useConnectionWindow` data-fetching hook — stitches ±12h of connections (backward + forward around the requested time) with TanStack Query caching + rate-limit-aware paging, feeds `rankConnections`
+- [ ] 04-02: `useConnections` (memoized rank of the window) + ResultsList (chronological, best highlighted) + earlier/later browsing affordance
+- [ ] 04-03: ConnectionCard (summary, "Simplest" badge, distinct-mode icon group) + ModeIcon mapping
+- [ ] 04-04: Master-detail layout (list left / detail right) + LegList expandable per-leg detail (walking segments, platform/Gleis) + responsive collapse
 
 ### Phase 5: Resilience + Ship
 
