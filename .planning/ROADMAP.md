@@ -22,10 +22,12 @@ necessarily underpin the UI that follows.
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Project Scaffold + Typed API Client** - Vite/React/TS scaffold, rate-limit-aware typed API edge, and duration/time core (completed 2026-07-07)
-- [ ] **Phase 2: Ranking / Scoring Core** - Pure, test-first fewest-distinct-modes ranking with duration guardrail
-- [ ] **Phase 3: Search UI + Autocomplete** - Station autocomplete, swap, date/time, Leave/Arrive toggle, validation
-- [ ] **Phase 4: Results UI (ranked list + expandable legs)** - Ranked cards with "Simplest" badge, mode icons, and per-leg detail
+- [ ] **Phase 2: Ranking / Scoring Core** - Pure, test-first fewest-distinct-modes ranking with duration guardrail *(planned; built after Phase 3 — see build order note)*
+- [ ] **Phase 3: Search UI + Autocomplete** - Station autocomplete, swap, date/time, Leave/Arrive toggle, validation *(built next — depends only on Phase 1)*
+- [ ] **Phase 4: Results UI (ranked list + expandable legs)** - Ranked cards with "Simplest" badge, mode icons, and per-leg detail *(depends on Phase 3 + Phase 2)*
 - [ ] **Phase 5: Resilience + Ship** - Loading/empty/error states, graceful API failure handling, static deploy
+
+> **Build order note (2026-07-07):** Phase 3 (search UI) is built before Phase 2 (ranking core) to get an interactive, checkable UI sooner. Phase 3 depends only on the Phase 1 API client; Phase 2 is pure, self-contained logic that is slotted in before Phase 4 (results UI), which consumes both. Phase *numbers* are unchanged — only the execution order and dependencies were adjusted.
 
 ## Phase Details
 
@@ -90,7 +92,7 @@ Plans:
 
 **Goal**: Users can specify a journey — start, destination, when, and direction — through a validated, autocomplete-driven form that submits real searches.
 **Mode:** mvp
-**Depends on**: Phase 2
+**Depends on**: Phase 1
 **Requirements**: SEARCH-01, SEARCH-02, SEARCH-03, SEARCH-04, SEARCH-05, SEARCH-06
 **Success Criteria** (what must be TRUE):
 
@@ -112,7 +114,7 @@ Plans:
 
 **Goal**: Users can see and trust the ranked connections — the simplest option first, clearly labelled, with full per-leg detail on demand.
 **Mode:** mvp
-**Depends on**: Phase 3
+**Depends on**: Phase 3, Phase 2
 **Requirements**: RESULT-01, RESULT-02, RESULT-03, RANK-03
 **Success Criteria** (what must be TRUE):
 

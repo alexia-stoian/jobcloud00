@@ -2,10 +2,10 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: 2
-current_phase_name: Ranking / Scoring Core
-status: executing
-stopped_at: ROADMAP.md and STATE.md created; REQUIREMENTS.md traceability updated
+current_phase: 3
+current_phase_name: Search UI + Autocomplete
+status: planning
+stopped_at: Phase 2 planned; reordered to build Phase 3 (search UI) next for an interactive checkpoint
 last_updated: "2026-07-07T14:18:55.727Z"
 last_activity: 2026-07-07
 last_activity_desc: Phase 01 complete, transitioned to Phase 2
@@ -24,14 +24,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-07-07)
 
 **Core value:** Given a start, destination, date, and time, surface the connection that best balances simplicity (fewest different modes of transport) with travel time — automatically.
-**Current focus:** Phase 1 — Project Scaffold + Typed API Client
+**Current focus:** Phase 3 — Search UI + Autocomplete (built before Phase 2 for an interactive checkpoint)
 
 ## Current Position
 
-Phase: 2 of 5 (Ranking / Scoring Core)
+Phase: 3 of 5 (Search UI + Autocomplete)
 Plan: Not started
-Status: Ready to execute
-Last activity: 2026-07-07 — Phase 01 complete, transitioned to Phase 2
+Status: Ready to discuss/plan
+Last activity: 2026-07-07 — Phase 2 planned; reordered to build Phase 3 next
 
 Progress: [░░░░░░░░░░] 0%
 
