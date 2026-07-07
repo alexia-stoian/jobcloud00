@@ -27,6 +27,8 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **RESULT-01**: User sees a ranked list of connection options with the best option first
 - [ ] **RESULT-02**: Each option summarizes departure/arrival times, total duration, number of changes, and the transport modes involved (with mode icons)
 - [ ] **RESULT-03**: User can click a connection to expand it and see each individual leg (stops, departure/arrival times, line/mode per leg, and walking segments)
+- [ ] **RESULT-04**: Results use a master-detail layout — a scrollable trip list on the left; clicking a trip opens a detail panel on the right showing its full leg-by-leg breakdown including real walking segments with their durations
+- [ ] **RESULT-05**: App fetches and displays trips spanning a ±12h window around the requested time (SBB-style earlier/later browsing); one global best trip (best score across the whole window) is highlighted, while all trips are listed chronologically
 
 ### Resilience
 
@@ -81,15 +83,17 @@ Which phases cover which requirements. Updated during roadmap creation.
 | RESULT-01 | Phase 4 | Pending |
 | RESULT-02 | Phase 4 | Pending |
 | RESULT-03 | Phase 4 | Pending |
+| RESULT-04 | Phase 4 | Pending |
+| RESULT-05 | TBD (data-fetching + results UI) | Pending |
 | RESIL-01 | Phase 5 | Pending |
 | RESIL-02 | Phase 1 | Complete |
 
 **Coverage:**
 
-- v1 requirements: 14 total
-- Mapped to phases: 14 ✓
-- Unmapped: 0
+- v1 requirements: 16 total
+- Mapped to phases: 15 (RESULT-05 pending phase placement)
+- Unmapped: 1 (RESULT-05 — needs a data-fetching/pagination phase for the ±12h window)
 
 ---
 *Requirements defined: 2026-07-07*
-*Last updated: 2026-07-07 after initial definition*
+*Last updated: 2026-07-07 — added RESULT-04 (master-detail layout) and RESULT-05 (±12h browsable window)*
