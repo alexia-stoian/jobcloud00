@@ -5,6 +5,8 @@ import { LegList } from './LegList.tsx'
 import { formatChanges, formatClock } from './resultsText.ts'
 // --- Phase 6 (Trip Map) wire-in — delete this import + the <TripMapSection> below to remove ---
 import { TripMapSection } from '../map/TripMapSection.tsx'
+// --- Phase 7 (Trip Weather) wire-in — delete this import + the <TripWeatherSection> below to remove ---
+import { TripWeatherSection } from '../weather/TripWeatherSection.tsx'
 
 export interface DetailPanelProps {
   trip: RankedTrip
@@ -40,8 +42,17 @@ export function DetailPanel({ trip }: DetailPanelProps) {
         <LegList breakdown={trip.breakdown} />
       </div>
 
-      {/* --- Phase 6 (Trip Map): map button + view below the details. Delete to remove. --- */}
-      <TripMapSection connection={trip.connection} />
+      {/* --- Phase 6 (Trip Map) + Phase 7 (Trip Weather): action buttons below the details. --- */}
+      <div className="flex flex-wrap items-start gap-3">
+        {/* Phase 6 (Trip Map): delete this block to remove. */}
+        <div className="min-w-[260px] flex-1">
+          <TripMapSection connection={trip.connection} />
+        </div>
+        {/* Phase 7 (Trip Weather): delete this block to remove. */}
+        <div className="min-w-[260px] flex-1">
+          <TripWeatherSection connection={trip.connection} />
+        </div>
+      </div>
     </section>
   )
 }

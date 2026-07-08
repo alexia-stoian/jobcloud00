@@ -26,7 +26,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 3: Search UI + Autocomplete** - Station autocomplete, swap, date/time, Leave/Arrive toggle, validation *(built next — depends only on Phase 1)*
 - [x] **Phase 4: Results UI (ranked list + expandable legs)** - Ranked cards with "Simplest" badge, mode icons, and per-leg detail *(depends on Phase 3 + Phase 2)*
 - [ ] **Phase 5: Resilience + Ship** - Loading/empty/error states, graceful API failure handling, static deploy
-- [ ] **Phase 6: Trip Map (OPTIONAL / trial)** - "Show on map" button under the trip details opens a Leaflet map with the trip drawn as a red polyline, auto-fit zoom (short trips zoom in) *(isolated on branch `feature/trip-map`; delete the branch to remove entirely)*
+- [x] **Phase 6: Trip Map** - "Show on map" button under the trip details opens a Leaflet map with the trip drawn as a red polyline, auto-fit zoom (short trips zoom in) *(trial kept — merged to main 2026-07-08)*
+- [ ] **Phase 7: Trip Weather (OPTIONAL / trial)** - "Show weather" button beside the map button lists current weather (emoji + temp) for each mode-change departure city + destination via Open-Meteo *(isolated on branch `feature/trip-weather`; delete the branch to remove entirely)*
 
 > **Build order note (2026-07-07):** Phase 3 (search UI) is built before Phase 2 (ranking core) to get an interactive, checkable UI sooner. Phase 3 depends only on the Phase 1 API client; Phase 2 is pure, self-contained logic that is slotted in before Phase 4 (results UI), which consumes both. Phase *numbers* are unchanged — only the execution order and dependencies were adjusted.
 
@@ -190,6 +191,26 @@ Plans:
 - [x] 06-02: `TripMap.tsx` (Leaflet map, red polyline, start/end markers, auto-fit zoom) + `TripMapSection.tsx` toggle
 - [x] 06-03: Single wire-in in `DetailPanel.tsx` (marked for easy removal)
 
+### Phase 7: Trip Weather (OPTIONAL / trial — isolated on `feature/trip-weather`)
+
+**Goal**: Beside the map button, a "Show weather" button lists the current weather for the main parts of the trip — the departure city of each transport mode the traveller boards (each mode change), plus the destination.
+**Depends on**: Phase 4 (+ sits beside Phase 6's button)
+**Deletability**: Entire feature lives on git branch `feature/trip-weather` and in the isolated `app/src/features/weather/` folder. The only edit to existing code is a single clearly-marked `<TripWeatherSection>` mount (+ its import) in `DetailPanel.tsx`. To remove: delete the branch (nothing else changes), or delete `features/weather/` + the two marked lines in DetailPanel.
+**Success Criteria** (what must be TRUE):
+
+  1. A "Show weather" button appears next to the "Show on map" button below the trip details.
+  2. Pressing it fetches (on demand) and lists current weather — emoji + condition + temperature — for the departure city of each boarded mode plus the destination.
+  3. Loading and error states are shown distinctly; trips without coordinates degrade gracefully.
+  4. Removing the feature (deleting the branch) leaves the rest of the app intact.
+
+**Stack**: Open-Meteo current-weather API (free, no key), one batched request for all waypoints; TanStack Query caching; client-only.
+
+Plans:
+
+- [x] 07-01: `tripWaypoints.ts` pure waypoint extractor (departure of each boarded mode + destination, dedup, validation) + `weatherCode.ts` WMO→emoji/label mapper + tests
+- [x] 07-02: `fetchWeather.ts` batched Open-Meteo fetch + `useTripWeather.ts` on-demand TanStack Query hook + tests
+- [x] 07-03: `TripWeatherSection.tsx` toggle/panel + single wire-in in `DetailPanel.tsx` (marked for easy removal)
+
 ## Progress
 
 **Execution Order:**
@@ -203,3 +224,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 4. Results UI (ranked list + expandable legs) | 4/4 | Complete    | 2026-07-08 |
 | 5. Resilience + Ship | 0/TBD | Not started | - |
 | 6. Trip Map (optional, branch `feature/trip-map`) | 3/3 | Built (trial) | 2026-07-08 |
+| 7. Trip Weather (optional, branch `feature/trip-weather`) | 3/3 | Built (trial) | 2026-07-08 |
