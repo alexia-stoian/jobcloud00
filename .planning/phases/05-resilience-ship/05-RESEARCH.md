@@ -465,16 +465,16 @@ it('isolates a panel render throw', () => {
 | A5 | `fetchConnectionWindow` surfaces the first `ApiError` as `query.error` (so `instanceof` works in the copy mapper) | Pattern 3 | Verified by reading the call chain; low risk |
 | A6 | Netlify/Vercel latest CLIs (26.2.0 / 54.21.1) behave as documented for zero-config Vite SPA | Deploy | Config is standard; low risk |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Which host — Netlify vs Vercel?**
+1. **Which host — Netlify vs Vercel?** — **RESOLVED:** Netlify (simplest `_redirects`); locked in 05-04. Either satisfies D-08.
    - What we know: both root-serve, both zero-config for Vite, both give an instant public URL, both need a one-line SPA fallback.
    - What's unclear: user/account preference only.
    - Recommendation: **Netlify** (simplest `_redirects`), but either satisfies D-08. Decide at plan time.
-2. **Does the ranking micro-copy make the cut?**
+2. **Does the ranking micro-copy make the cut?** — **RESOLVED:** Optional; 05-02 Task 3 adds it only if trivial, else deferred to v2. Not a success gate.
    - What we know: it's explicitly nice-to-have (`D` discretion), not a success gate.
    - Recommendation: add a one-line "Fewest changes" / "Fastest" tag in `DetailPanel` header only if trivial; otherwise defer to v2.
-3. **Confirm CORS from the *deployed* origin (A1/A2).**
+3. **Confirm CORS from the *deployed* origin (A1/A2).** — **RESOLVED:** Explicit human-verify acceptance step in 05-04 Task 2 (open live URL, run one search + open map + weather).
    - Recommendation: make it an explicit acceptance step in the deploy plan (open the live URL, run one search + open map + weather).
 
 ## Environment Availability
