@@ -170,16 +170,16 @@ Plans:
 
 **Wave 1** *(parallel — no file overlap)*
 
-- [ ] 05-01-PLAN.md — Loading/skeleton (animate-pulse) + single `status` discriminant with distinct empty (incl. 200-with-null) vs error states (RESIL-01)
-- [ ] 05-03-PLAN.md — Secondary-panel resilience: shared class ErrorBoundary, per-panel isolation in DetailPanel, React.lazy TripMap, weather retry/no-data fallback (RESIL-01)
+- [x] 05-01-PLAN.md — Loading/skeleton (animate-pulse) + single `status` discriminant with distinct empty (incl. 200-with-null) vs error states (RESIL-01)
+- [x] 05-03-PLAN.md — Secondary-panel resilience: shared class ErrorBoundary, per-panel isolation in DetailPanel, React.lazy TripMap, weather retry/no-data fallback (RESIL-01)
 
 **Wave 2** *(blocked on 05-01)*
 
-- [ ] 05-02-PLAN.md — Error handling: widen query layer (error/refetch/isFetching) + quota-safe retry policy + pure connectionErrorCopy(ApiError) + real Retry button; optional ranking micro-copy (RESIL-01)
+- [x] 05-02-PLAN.md — Error handling: widen query layer (error/refetch/isFetching) + quota-safe retry policy + pure connectionErrorCopy(ApiError) + real Retry button; optional ranking micro-copy (RESIL-01)
 
 **Wave 3** *(blocked on 05-02 + 05-03)*
 
-- [ ] 05-04-PLAN.md — Static build (code-split Leaflet, document bundle size) + Netlify SPA-fallback deploy + live-URL acceptance check (transport/OSM/Open-Meteo CORS in prod) (RESIL-01)
+- [~] 05-04-PLAN.md — Static build (code-split Leaflet ✓, bundle documented ✓) + Netlify SPA-fallback config ✓ + **live public deploy DEFERRED (awaiting user green light)** (RESIL-01)
 
 ### Phase 6: Trip Map (OPTIONAL / trial — isolated on `feature/trip-map`)
 
