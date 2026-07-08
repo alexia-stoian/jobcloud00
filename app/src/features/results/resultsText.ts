@@ -1,4 +1,11 @@
 import type { ModeClass } from '../../lib/scoring/modes.ts'
+import type { RankedTrip } from '../../lib/scoring/rank.ts'
+import { connectionKey } from './connectionKey.ts'
+
+/** Stable DOM id for a trip's option element (derived from its dedup key). */
+export function connectionCardId(trip: RankedTrip): string {
+  return `trip-${connectionKey(trip.connection).replace(/[^a-zA-Z0-9]/g, '-')}`
+}
 
 /** Human-readable mode labels for screen-reader/aria copy (UI-SPEC §4). */
 export const MODE_LABEL: Record<ModeClass, string> = {
