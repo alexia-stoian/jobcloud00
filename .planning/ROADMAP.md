@@ -163,15 +163,23 @@ Plans:
   4. Secondary on-demand panels (Trip Map tiles, Trip Weather / Open-Meteo) degrade gracefully — each has a loading state, an error state with retry, and a no-data fallback, and a failure in either never breaks the results view.
   5. The app builds to static output and loads at a public deployed URL, with the added external origins (OpenStreetMap tiles, Open-Meteo API) working in production.
 
-**Plans**: TBD
+**Plans**: 4 plans
 **UI hint**: yes
 
 Plans:
 
-- [ ] 05-01: Loading/skeleton + empty vs no-connection vs unresolved-input states
-- [ ] 05-02: Error handling (network vs 4xx/5xx/429 with backoff + retry) + ranking explanation micro-copy
-- [ ] 05-03: Resilience of secondary panels (Trip Map tiles + Trip Weather/Open-Meteo): loading/error+retry/no-data fallbacks, isolated failures
-- [ ] 05-04: Static build + Netlify/Vercel deploy (verify external origins: OSM tiles + Open-Meteo; check bundle size/code-split Leaflet if needed)
+**Wave 1** *(parallel — no file overlap)*
+
+- [ ] 05-01-PLAN.md — Loading/skeleton (animate-pulse) + single `status` discriminant with distinct empty (incl. 200-with-null) vs error states (RESIL-01)
+- [ ] 05-03-PLAN.md — Secondary-panel resilience: shared class ErrorBoundary, per-panel isolation in DetailPanel, React.lazy TripMap, weather retry/no-data fallback (RESIL-01)
+
+**Wave 2** *(blocked on 05-01)*
+
+- [ ] 05-02-PLAN.md — Error handling: widen query layer (error/refetch/isFetching) + quota-safe retry policy + pure connectionErrorCopy(ApiError) + real Retry button; optional ranking micro-copy (RESIL-01)
+
+**Wave 3** *(blocked on 05-02 + 05-03)*
+
+- [ ] 05-04-PLAN.md — Static build (code-split Leaflet, document bundle size) + Netlify SPA-fallback deploy + live-URL acceptance check (transport/OSM/Open-Meteo CORS in prod) (RESIL-01)
 
 ### Phase 6: Trip Map (OPTIONAL / trial — isolated on `feature/trip-map`)
 
