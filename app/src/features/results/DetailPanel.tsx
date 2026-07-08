@@ -7,6 +7,8 @@ import { formatChanges, formatClock } from './resultsText.ts'
 import { TripMapSection } from '../map/TripMapSection.tsx'
 // --- Phase 7 (Trip Weather) wire-in — delete this import + the <TripWeatherSection> below to remove ---
 import { TripWeatherSection } from '../weather/TripWeatherSection.tsx'
+// --- Phase 10 (Trip Calendar) wire-in — delete this import + the block below to remove ---
+import { AddToCalendarButton } from '../calendar/AddToCalendarButton.tsx'
 // --- Phase 6/7 wire-in: per-panel ErrorBoundary isolation (D-07) — removed with the block below ---
 import { ErrorBoundary } from '../../ui/ErrorBoundary.tsx'
 
@@ -63,6 +65,10 @@ export function DetailPanel({ trip }: DetailPanelProps) {
           >
             <TripWeatherSection connection={trip.connection} />
           </ErrorBoundary>
+        </div>
+        {/* Phase 10 (Trip Calendar): delete this block to remove. */}
+        <div className="min-w-[260px] flex-1">
+          <AddToCalendarButton trip={trip} />
         </div>
       </div>
     </section>
