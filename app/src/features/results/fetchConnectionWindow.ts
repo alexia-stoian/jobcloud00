@@ -76,7 +76,7 @@ function zurichOffsetSeconds(epochSeconds: number): number {
 export function zurichWallClockToEpoch(date: string, time: string): number {
   const [y, mo, d] = date.split('-').map(Number)
   const [h, mi] = time.split(':').map(Number)
-  const guess = Date.UTC(y, (mo ?? 1) - 1, d ?? 1, h ?? 0, mi ?? 0) / 1000
+  const guess = Date.UTC(y ?? 1970, (mo ?? 1) - 1, d ?? 1, h ?? 0, mi ?? 0) / 1000
   return guess - zurichOffsetSeconds(guess)
 }
 
