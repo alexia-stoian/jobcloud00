@@ -1,4 +1,5 @@
 import type { SVGProps } from 'react'
+import type { ModeClass } from '../../lib/scoring/modes.ts'
 
 interface IconProps extends SVGProps<SVGSVGElement> {
   size?: number
@@ -61,6 +62,68 @@ function BusIcon(props: IconProps) {
       <circle cx="16" cy="18" r="1.4" />
     </svg>
   )
+}
+
+function BoatIcon(props: IconProps) {
+  return (
+    <svg {...baseProps(props)}>
+      <path d="M4 15h16l-2 5H6l-2-5Z" />
+      <path d="M12 4v7M12 4l5 3-5 2" />
+      <path d="M4 15l8-2 8 2" />
+    </svg>
+  )
+}
+
+function CableIcon(props: IconProps) {
+  return (
+    <svg {...baseProps(props)}>
+      <path d="M3 5l18 4" />
+      <rect x="8" y="9" width="8" height="7" rx="1.5" />
+      <path d="M12 9v-2" />
+      <path d="M9 16v3M15 16v3" />
+    </svg>
+  )
+}
+
+/** Generic fallback glyph for the OTHER mode class. */
+function OtherIcon(props: IconProps) {
+  return (
+    <svg {...baseProps(props)}>
+      <circle cx="12" cy="12" r="8" />
+      <path d="M9 10a3 3 0 1 1 4 2.8c-.7.3-1 .7-1 1.7" />
+      <circle cx="12" cy="17" r="0.6" fill="currentColor" />
+    </svg>
+  )
+}
+
+/** Walking figure — display-only hint for a walk leg (never counted, D-09). */
+export function WalkIcon(props: IconProps) {
+  return (
+    <svg {...baseProps(props)}>
+      <circle cx="13" cy="4.5" r="1.6" />
+      <path d="M12 8l-2 4 2 2v6" />
+      <path d="M12 8l3 2 2 1" />
+      <path d="M10 12l-2 2-2 4" />
+    </svg>
+  )
+}
+
+const MODE_ICON: Record<ModeClass, (props: IconProps) => React.JSX.Element> = {
+  TRAIN: TrainIcon,
+  BUS: BusIcon,
+  TRAM: TramIcon,
+  BOAT: BoatIcon,
+  CABLE: CableIcon,
+  OTHER: OtherIcon,
+}
+
+/**
+ * Maps a counted {@link ModeClass} to its glyph (D-11). The `Record` is exhaustive over
+ * `ModeClass`, so a new mode would fail to compile until a glyph is added.
+ */
+export function ModeIcon({ mode, ...props }: { mode: ModeClass } & IconProps) {
+  const Glyph = MODE_ICON[mode]
+  return <Glyph {...props} />
 }
 
 /**
