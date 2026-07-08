@@ -1,8 +1,5 @@
 import type { RankedTrip } from '../../lib/scoring/rank.ts'
 import { formatDuration } from '../../lib/time/duration.ts'
-// --- Phase 9 (Trip Occupancy) wire-in — delete this import to remove ---
-import { OccupancyIndicator } from '../occupancy/OccupancyIndicator.tsx'
-// --- End Phase 9 (Trip Occupancy) wire-in ---
 import { ModeIconGroup } from './ModeIconGroup.tsx'
 import { formatChanges, formatClock } from './resultsText.ts'
 
@@ -54,9 +51,6 @@ export function ConnectionCard({ trip, id, selected, onSelect }: ConnectionCardP
           </span>
           <span aria-hidden>·</span>
           <span>{formatChanges(trip.transfers)}</span>
-          {/* --- Phase 9 (Trip Occupancy) wire-in — delete this block to remove --- */}
-          <OccupancyIndicator capacity={trip.connection.capacity2nd ?? null} />
-          {/* --- End Phase 9 (Trip Occupancy) wire-in --- */}
         </div>
 
         <div className="flex items-center gap-2">

@@ -71,18 +71,6 @@ describe('ConnectionCard', () => {
     expect(screen.getByText('0 changes')).toBeInTheDocument()
   })
 
-  it('renders the occupancy label when second-class capacity is available', () => {
-    render(
-      <ConnectionCard
-        trip={trip({ connection: { ...conn(), capacity2nd: 3 } })}
-        id="c1"
-        selected={false}
-        onSelect={() => {}}
-      />,
-    )
-    expect(screen.getByLabelText('High occupancy')).toBeInTheDocument()
-  })
-
   it('never renders the internal score (D-06)', () => {
     render(<ConnectionCard trip={trip({ score: 999999 })} id="c1" selected={false} onSelect={() => {}} />)
     expect(screen.queryByText(/999999/)).not.toBeInTheDocument()
