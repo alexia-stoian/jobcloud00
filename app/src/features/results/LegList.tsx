@@ -1,15 +1,21 @@
+import type { Connection } from '../../api/types.ts'
 import type { SectionBreakdown } from '../../lib/scoring/rank.ts'
 import type { ModeClass } from '../../lib/scoring/modes.ts'
 import { formatDuration } from '../../lib/time/duration.ts'
 import { ModeIcon, WalkIcon } from '../search/icons.tsx'
+// --- Phase 8 (Trip Realtime) wire-in — delete this import + marked blocks below to remove ---
+import { DelayBadge } from '../realtime/DelayBadge.tsx'
 import { formatClock } from './resultsText.ts'
 
 export interface LegListProps {
   breakdown: SectionBreakdown[]
+  // --- Phase 8 (Trip Realtime) wire-in — optional; delete this prop + marked blocks below to remove ---
+  connection?: Connection
 }
 
 function PlatformChip({ platform }: { platform: string | null }) {
   if (platform === null) return null
+
   return (
     <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[14px] text-slate-500">
       Gl. {platform}
@@ -23,7 +29,7 @@ function PlatformChip({ platform }: { platform: string | null }) {
  * a `Gl. {platform}` chip when platform data is present. Walk legs render as a visually distinct
  * dashed, muted `Walk {n} min` segment (no line tag, no colored icon).
  */
-export function LegList({ breakdown }: LegListProps) {
+export function LegList({ breakdown, connection }: LegListProps) {
   return (
     <ol role="list" className="flex flex-col gap-2">
       {breakdown.map((leg, i) => {
@@ -32,6 +38,7 @@ export function LegList({ breakdown }: LegListProps) {
           const label = Number.isNaN(leg.durationMinutes)
             ? 'Walk'
             : `Walk ${leg.durationMinutes} min`
+
           return (
             <li
               key={i}
@@ -42,6 +49,8 @@ export function LegList({ breakdown }: LegListProps) {
             </li>
           )
         }
+
+        const realtimeSection = connection?.sections[i]
 
         return (
           <li
@@ -63,6 +72,8 @@ export function LegList({ breakdown }: LegListProps) {
               <span className="tabular-nums text-slate-500">
                 {formatClock(leg.departureTimestamp)}
               </span>
+              {/* --- Phase 8 (Trip Realtime): departure delay badge; delete this block to remove. --- */}
+              <DelayBadge delayMinutes={realtimeSection?.departure.delay} />
               <span>{leg.fromName ?? '—'}</span>
               <PlatformChip platform={leg.departurePlatform} />
             </div>
@@ -70,6 +81,8 @@ export function LegList({ breakdown }: LegListProps) {
               <span className="tabular-nums text-slate-500">
                 {formatClock(leg.arrivalTimestamp)}
               </span>
+              {/* --- Phase 8 (Trip Realtime): arrival delay badge; delete this block to remove. --- */}
+              <DelayBadge delayMinutes={realtimeSection?.arrival.delay} />
               <span>{leg.toName ?? '—'}</span>
               <PlatformChip platform={leg.arrivalPlatform} />
             </div>

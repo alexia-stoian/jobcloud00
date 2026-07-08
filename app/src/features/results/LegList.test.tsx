@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+import type { Connection } from '../../api/types.ts'
 import type { SectionBreakdown } from '../../lib/scoring/rank.ts'
 import { LegList } from './LegList.tsx'
 
@@ -35,6 +36,74 @@ function walkLeg(over: Partial<SectionBreakdown> = {}): SectionBreakdown {
   }
 }
 
+function checkpoint(
+  stationName: string,
+  delay: number | null,
+  platform: string | null,
+  departureTimestamp: number | null,
+  arrivalTimestamp: number | null,
+): Connection['from'] {
+  return {
+    station: {
+      id: null,
+      name: stationName,
+      coordinate: null,
+      icon: null,
+    },
+    departure: null,
+    arrival: null,
+    departureTimestamp,
+    arrivalTimestamp,
+    delay,
+    platform,
+  }
+}
+
+function connectionWithDelays(): Connection {
+  const firstDeparture = checkpoint('Zürich HB', 4, '7', DEP, null)
+  const firstArrival = checkpoint('Bern', null, '3', null, DEP + 56 * 60)
+  const secondDeparture = checkpoint('Bern', 0, '4', DEP + 60 * 60, null)
+  const secondArrival = checkpoint('Lausanne', null, '2', null, DEP + 120 * 60)
+
+  return {
+    from: firstDeparture,
+    to: secondArrival,
+    duration: '00d02:00:00',
+    transfers: 1,
+    products: ['IC'],
+    sections: [
+      {
+        journey: {
+          name: 'IC 8',
+          category: 'IC',
+          categoryCode: 1,
+          number: '8',
+          operator: null,
+          to: null,
+          passList: [],
+        },
+        walk: null,
+        departure: firstDeparture,
+        arrival: firstArrival,
+      },
+      {
+        journey: {
+          name: 'IC 1',
+          category: 'IC',
+          categoryCode: 1,
+          number: '1',
+          operator: null,
+          to: null,
+          passList: [],
+        },
+        walk: null,
+        departure: secondDeparture,
+        arrival: secondArrival,
+      },
+    ],
+  }
+}
+
 describe('LegList', () => {
   it('renders transit legs with line tag, stations, and per-leg duration', () => {
     render(<LegList breakdown={[transitLeg()]} />)
@@ -59,6 +128,18 @@ describe('LegList', () => {
       <LegList breakdown={[transitLeg({ departurePlatform: null, arrivalPlatform: null })]} />,
     )
     expect(screen.queryByText(/Gl\./)).not.toBeInTheDocument()
+  })
+
+  it('shows realtime delay badges from matching connection sections', () => {
+    render(
+      <LegList
+        breakdown={[transitLeg(), transitLeg({ category: 'IC 1', fromName: 'Bern', toName: 'Lausanne' })]}
+        connection={connectionWithDelays()}
+      />,
+    )
+
+    expect(screen.getByText('+4′')).toBeInTheDocument()
+    expect(screen.queryByText('+0′')).not.toBeInTheDocument()
   })
 
   it('falls back to "Walk" when the walk duration is unavailable', () => {
