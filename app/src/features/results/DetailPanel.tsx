@@ -28,7 +28,7 @@ export function DetailPanel({ trip }: DetailPanelProps) {
           <span aria-hidden>·</span>
           <span>{formatChanges(trip.transfers)}</span>
         </div>
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <div className="flex items-center gap-2">
           <ModeIconGroup connection={trip.connection} transfers={trip.transfers} />
           {trip.isBest && (
             <span className="flex items-center gap-2">

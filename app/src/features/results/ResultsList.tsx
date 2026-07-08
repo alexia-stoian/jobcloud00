@@ -81,7 +81,7 @@ export function ResultsList({
       aria-label="Connections"
       aria-activedescendant={selectedId ?? undefined}
       onKeyDown={handleKeyDown}
-      className="flex max-h-[70vh] flex-col gap-3 overflow-y-auto pr-1"
+      className="flex max-h-[70vh] flex-col gap-6 overflow-y-auto pr-1"
     >
       {all.map((trip) => {
         const id = connectionCardId(trip)
