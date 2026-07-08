@@ -1,8 +1,15 @@
 import { render, screen } from '@testing-library/react'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { describe, expect, it } from 'vitest'
+import type { ReactNode } from 'react'
 import type { Connection, Section } from '../../api/types.ts'
 import type { RankedTrip, SectionBreakdown } from '../../lib/scoring/rank.ts'
 import { DetailPanel } from './DetailPanel.tsx'
+
+function renderWithClient(ui: ReactNode) {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  return render(<QueryClientProvider client={client}>{ui}</QueryClientProvider>)
+}
 
 const DEP = Date.UTC(2026, 6, 7, 6, 0) / 1000 // 08:00 Zurich
 const ARR = DEP + 56 * 60 // 08:56 Zurich
@@ -78,7 +85,7 @@ function trip(over: Partial<RankedTrip> = {}): RankedTrip {
 
 describe('DetailPanel', () => {
   it('renders the header with times, duration, changes, and mode group', () => {
-    render(<DetailPanel trip={trip()} />)
+    renderWithClient(<DetailPanel trip={trip()} />)
     expect(screen.getByRole('heading', { name: '08:00 → 08:56' })).toBeInTheDocument()
     expect(screen.getAllByText('56min').length).toBeGreaterThan(0)
     expect(screen.getByText('0 changes')).toBeInTheDocument()
@@ -86,14 +93,14 @@ describe('DetailPanel', () => {
   })
 
   it('renders the Details header and the leg entries', () => {
-    render(<DetailPanel trip={trip()} />)
+    renderWithClient(<DetailPanel trip={trip()} />)
     expect(screen.getByRole('heading', { name: 'Details' })).toBeInTheDocument()
     expect(screen.getByText('IC 8')).toBeInTheDocument()
     expect(screen.getByText('Zürich HB')).toBeInTheDocument()
   })
 
   it('is a labelled region named by the trip time range', () => {
-    render(<DetailPanel trip={trip()} />)
+    renderWithClient(<DetailPanel trip={trip()} />)
     expect(screen.getByRole('region', { name: '08:00 → 08:56' })).toBeInTheDocument()
   })
 })
