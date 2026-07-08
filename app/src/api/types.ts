@@ -56,6 +56,13 @@ export const ConnectionSchema = z.object({
   transfers: z.number().nullish(),
   products: z.array(z.string()).default([]),
   sections: z.array(SectionSchema).default([]),
+  // --- Phase 9 (Trip Occupancy) wire-in — additive/optional; delete these two fields to remove ---
+  capacity1st: z
+    .preprocess((value) => (value === '' || value == null ? null : Number(value)), z.number().nullable())
+    .optional(),
+  capacity2nd: z
+    .preprocess((value) => (value === '' || value == null ? null : Number(value)), z.number().nullable())
+    .optional(),
 })
 
 export const LocationsResponseSchema = z.object({
