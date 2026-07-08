@@ -41,7 +41,7 @@ export function DetailPanel({ trip }: DetailPanelProps) {
 
       <div className="flex flex-col gap-2">
         <h3 className="text-[14px] font-semibold text-slate-900">Details</h3>
-        <LegList breakdown={trip.breakdown} />
+        <LegList breakdown={trip.breakdown} connection={trip.connection} /> {/* connection prop = Phase 8 realtime wire-in */}
       </div>
 
       {/* --- Phase 6 (Trip Map) + Phase 7 (Trip Weather): action buttons below the details. --- */}
