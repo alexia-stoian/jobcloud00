@@ -271,6 +271,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 5. Resilience + Ship | 3.5/4 | Code complete (live deploy deferred) | 2026-07-08 |
 | 6. Trip Map (optional, branch `feature/trip-map`) | 3/3 | Kept (merged to main) | 2026-07-08 |
 | 7. Trip Weather (optional, branch `feature/trip-weather`) | 3/3 | Kept (merged to main) | 2026-07-08 |
-| 8. Trip Realtime — delays + platform (optional, `feature/trip-realtime`) | 0/1 | In progress | - |
-| 9. Trip Occupancy — crowding (optional, `feature/trip-occupancy`) | 0/1 | In progress | - |
-| 10. Trip Calendar — .ics export (optional, `feature/trip-calendar`) | 0/1 | In progress | - |
+| 8. Trip Realtime — delays + platform (optional, `feature/trip-realtime`) | 1/1 | Kept (merged to main) | 2026-07-08 |
+| 9. Trip Occupancy — crowding (optional, `feature/trip-occupancy`) | 1/1 | Kept (merged to main) | 2026-07-08 |
+| 10. Trip Calendar — .ics export (optional, `feature/trip-calendar`) | 1/1 | Kept (merged to main) | 2026-07-08 |
