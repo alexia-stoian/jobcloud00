@@ -2,19 +2,19 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: 4
-current_phase_name: Results UI (ranked list + expandable legs)
-status: planned
-stopped_at: Phase 4 plans 04-01..04-04 written and plan-checker APPROVED (0 blockers) — ready for /gsd-execute-phase 4
-last_updated: "2026-07-08T09:00:00.000Z"
+current_phase: 5
+current_phase_name: Resilience + Ship
+status: verified
+stopped_at: Phase 4 executed and verified passed (5/5 must-haves) — ready for /gsd-plan-phase 5
+last_updated: "2026-07-08T12:00:00.000Z"
 last_activity: 2026-07-08
-last_activity_desc: Phase 4 plans created (04-01..04-04) and verified by gsd-plan-checker (APPROVED, 0 blockers, 2 non-blocking warnings)
+last_activity_desc: Phase 4 executed (11 tasks, 167 tests pass, build clean) and verified by gsd-verifier (PASSED, 5/5 success criteria)
 progress:
   total_phases: 5
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 13
-  completed_plans: 9
-  percent: 60
+  completed_plans: 13
+  percent: 80
 ---
 
 # Project State
@@ -24,16 +24,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-07-07)
 
 **Core value:** Given a start, destination, date, and time, surface the connection that best balances simplicity (fewest different modes of transport) with travel time — automatically.
-**Current focus:** Phases 2 (Scoring Core) & 3 (Search UI) both complete — Phase 4 (Results UI) is next
+**Current focus:** Phase 4 (Results UI) complete & verified — Phase 5 (Resilience + Ship) is next
 
 ## Current Position
 
-Phase: 2 of 5 (Ranking / Scoring Core) — executed & verified passed
-Plan: All 3 plans complete (02-01, 02-02, 02-03)
-Status: Verified passed (9/9 must-haves; pure logic, no human items). Phase 3 also complete.
-Last activity: 2026-07-07 — Phase 2 executed, 116 tests pass, verified passed
+Phase: 4 of 5 (Results UI — ranked list + expandable legs) — executed & verified passed
+Plan: All 4 plans complete (04-01, 04-02, 04-03, 04-04)
+Status: Verified passed (5/5 must-haves; no human items). Phases 1–4 all complete.
+Last activity: 2026-07-08 — Phase 4 executed, 167 tests pass, build clean, verified passed
 
-Progress: [██████░░░░] 60%
+Progress: [████████░░] 80%
 
 ## Performance Metrics
 
@@ -89,6 +89,6 @@ Items acknowledged and carried forward from previous milestone close:
 ## Session Continuity
 
 Last session: 2026-07-08
-Stopped at: Phase 4 fully planned — 04-01..04-04 PLAN.md written and plan-checker APPROVED (0 blockers, 2 non-blocking warnings). Ready to build.
-Resume: run `/gsd-execute-phase 4`. Wave 1 = 04-01 + 04-03, Wave 2 = 04-02, Wave 3 = 04-04. (Copilot runtime: build each task SEQUENTIAL INLINE, no gsd-executor subagents.)
-Resume file: .planning/phases/04-results-ui-ranked-list-expandable-legs/04-01-PLAN.md
+Stopped at: Phase 4 executed and verified passed (5/5 success criteria). 167 tests pass, strict build clean. Phases 1–4 all complete.
+Resume: run `/gsd-plan-phase 5` to plan the final phase (Resilience + Ship — loading/empty/error states, API failure handling, static deploy).
+Resume file: .planning/ROADMAP.md (Phase 5 section)

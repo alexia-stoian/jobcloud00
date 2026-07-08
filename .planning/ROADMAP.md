@@ -22,9 +22,9 @@ necessarily underpin the UI that follows.
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Project Scaffold + Typed API Client** - Vite/React/TS scaffold, rate-limit-aware typed API edge, and duration/time core (completed 2026-07-07)
-- [ ] **Phase 2: Ranking / Scoring Core** - Pure, test-first fewest-distinct-modes ranking with duration guardrail *(planned; built after Phase 3 — see build order note)*
-- [ ] **Phase 3: Search UI + Autocomplete** - Station autocomplete, swap, date/time, Leave/Arrive toggle, validation *(built next — depends only on Phase 1)*
-- [ ] **Phase 4: Results UI (ranked list + expandable legs)** - Ranked cards with "Simplest" badge, mode icons, and per-leg detail *(depends on Phase 3 + Phase 2)*
+- [x] **Phase 2: Ranking / Scoring Core** - Pure, test-first fewest-distinct-modes ranking with duration guardrail *(planned; built after Phase 3 — see build order note)*
+- [x] **Phase 3: Search UI + Autocomplete** - Station autocomplete, swap, date/time, Leave/Arrive toggle, validation *(built next — depends only on Phase 1)*
+- [x] **Phase 4: Results UI (ranked list + expandable legs)** - Ranked cards with "Simplest" badge, mode icons, and per-leg detail *(depends on Phase 3 + Phase 2)*
 - [ ] **Phase 5: Resilience + Ship** - Loading/empty/error states, graceful API failure handling, static deploy
 
 > **Build order note (2026-07-07):** Phase 3 (search UI) is built before Phase 2 (ranking core) to get an interactive, checkable UI sooner. Phase 3 depends only on the Phase 1 API client; Phase 2 is pure, self-contained logic that is slotted in before Phase 4 (results UI), which consumes both. Phase *numbers* are unchanged — only the execution order and dependencies were adjusted.
@@ -136,16 +136,16 @@ Plans:
 
 **Wave 1**
 
-- [ ] 04-01-PLAN.md — `useConnectionWindow` ±12h bidirectional datetime-cursor fetch hook (fetchConnectionWindow stitcher + connectionKey dedup + TanStack Query caching/cap) + additive SectionBreakdown platform fields (RESULT-05, RESULT-03, RESIL-02)
-- [ ] 04-03-PLAN.md — ConnectionCard (summary, "Simplest" badge, no score) + ModeIconGroup + icons.tsx extension (Boat/Cable/Other/Walk + ModeIcon mapper) (RESULT-02, RANK-03)
+- [x] 04-01-PLAN.md — `useConnectionWindow` ±12h bidirectional datetime-cursor fetch hook (fetchConnectionWindow stitcher + connectionKey dedup + TanStack Query caching/cap) + additive SectionBreakdown platform fields (RESULT-05, RESULT-03, RESIL-02)
+- [x] 04-03-PLAN.md — ConnectionCard (summary, "Simplest" badge, no score) + ModeIconGroup + icons.tsx extension (Boat/Cable/Other/Walk + ModeIcon mapper) (RESULT-02, RANK-03)
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 04-02-PLAN.md — `useConnections` (memoized rankConnections over the window) + ResultsList (chronological accessible listbox, best badged in place, auto-scroll requested-time-to-top) (RESULT-01, RESULT-05, RANK-03)
+- [x] 04-02-PLAN.md — `useConnections` (memoized rankConnections over the window) + ResultsList (chronological accessible listbox, best badged in place, auto-scroll requested-time-to-top) (RESULT-01, RESULT-05, RANK-03)
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
-- [ ] 04-04-PLAN.md — LegList per-leg detail (transit/walk legs, Gleis chip) + DetailPanel + ResultsRegion master-detail (responsive, best auto-selected, minimal loading/empty/failure); wire into SearchBar and delete DebugResults (RESULT-03, RESULT-04, RESULT-01, RESIL-02)
+- [x] 04-04-PLAN.md — LegList per-leg detail (transit/walk legs, Gleis chip) + DetailPanel + ResultsRegion master-detail (responsive, best auto-selected, minimal loading/empty/failure); wire into SearchBar and delete DebugResults (RESULT-03, RESULT-04, RESULT-01, RESIL-02)
 
 ### Phase 5: Resilience + Ship
 
@@ -177,7 +177,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Project Scaffold + Typed API Client | 3/3 | Complete    | 2026-07-07 |
-| 2. Ranking / Scoring Core | 0/3 | Not started | - |
-| 3. Search UI + Autocomplete | 0/TBD | Not started | - |
-| 4. Results UI (ranked list + expandable legs) | 0/TBD | Not started | - |
+| 2. Ranking / Scoring Core | 3/3 | Complete    | 2026-07-07 |
+| 3. Search UI + Autocomplete | 3/3 | Complete    | 2026-07-08 |
+| 4. Results UI (ranked list + expandable legs) | 4/4 | Complete    | 2026-07-08 |
 | 5. Resilience + Ship | 0/TBD | Not started | - |
