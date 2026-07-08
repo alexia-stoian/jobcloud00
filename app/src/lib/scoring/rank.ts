@@ -32,6 +32,8 @@ export interface SectionBreakdown {
   toName: string | null
   departureTimestamp: number | null
   arrivalTimestamp: number | null
+  departurePlatform: string | null
+  arrivalPlatform: string | null
   durationMinutes: number
 }
 
@@ -105,6 +107,8 @@ export function buildBreakdown(connection: Connection): SectionBreakdown[] {
     toName: section.arrival.station.name ?? null,
     departureTimestamp: section.departure.departureTimestamp,
     arrivalTimestamp: section.arrival.arrivalTimestamp,
+    departurePlatform: section.departure.platform ?? null,
+    arrivalPlatform: section.arrival.platform ?? null,
     durationMinutes: computeDurationMinutes(
       section.departure.departureTimestamp,
       section.arrival.arrivalTimestamp,

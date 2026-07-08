@@ -139,6 +139,24 @@ describe('buildBreakdown (Task 1)', () => {
     expect(bd[1]?.fromName).toBe('Mid')
     expect(bd[1]?.toName).toBe('Stop')
   })
+
+  it('surfaces departurePlatform/arrivalPlatform from the section checkpoints', () => {
+    const s = seg('IC', 'A', T0, 'B', T0 + 30 * MIN)
+    s.departure.platform = '7'
+    s.arrival.platform = '3'
+    const bd = buildBreakdown(conn([s]))
+    expect(bd[0]?.departurePlatform).toBe('7')
+    expect(bd[0]?.arrivalPlatform).toBe('3')
+  })
+
+  it('coerces a null platform to null (?? null)', () => {
+    const s = seg('IC', 'A', T0, 'B', T0 + 30 * MIN)
+    s.departure.platform = null
+    s.arrival.platform = null
+    const bd = buildBreakdown(conn([s]))
+    expect(bd[0]?.departurePlatform).toBeNull()
+    expect(bd[0]?.arrivalPlatform).toBeNull()
+  })
 })
 
 describe('rankConnections (Task 2)', () => {
