@@ -118,10 +118,15 @@ describe('ResultsRegion', () => {
     ).toBeInTheDocument()
   })
 
-  it('shows the loading floor before data resolves', () => {
+  it('shows the loading skeleton before data resolves', () => {
     server.use(windowHandler())
-    render(<ResultsRegion params={PARAMS} />, { wrapper: makeWrapper() })
+    const { container } = render(<ResultsRegion params={PARAMS} />, {
+      wrapper: makeWrapper(),
+    })
+    // sr-only label survives inside the skeleton, and the animate-pulse cards
+    // prove it is the skeleton, not the old bare text line (D-02).
     expect(screen.getByText('Loading connections…')).toBeInTheDocument()
+    expect(container.querySelectorAll('.animate-pulse').length).toBeGreaterThan(0)
   })
 
   it('shows the empty floor when no connections are found', async () => {

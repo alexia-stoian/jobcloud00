@@ -5,6 +5,8 @@ import { ResultsList } from './ResultsList.tsx'
 import { DetailPanel } from './DetailPanel.tsx'
 import { connectionCardId } from './resultsText.ts'
 import { zurichWallClockToEpoch } from './fetchConnectionWindow.ts'
+import { deriveStatus } from './deriveStatus.ts'
+import { ResultsListSkeleton } from './ResultsListSkeleton.tsx'
 
 export interface ResultsRegionProps {
   params: ConnectionParams | null
@@ -18,7 +20,9 @@ type ViewMode = 'list' | 'detail'
  * narrow, tapping a card opens a full-screen DetailPanel with a Back→Results control. On a fresh
  * search the trip departing earliest at/after the requested time is auto-selected so the detail is
  * never empty (D-08) — derived via a render-phase state sync (NOT a setState-in-effect). Renders
- * the minimal loading/empty/failure floors (D-01); skeletons/retry are deferred to Phase 5.
+ * exactly one of five mutually-exclusive states via a single `status` discriminant (D-01):
+ * idle → nothing, loading → animate-pulse skeleton (D-02), error → friendly floor, empty →
+ * distinct no-connections block, ready → master-detail. Retry copy/affordance is added in 05-02.
  */
 export function ResultsRegion({ params }: ResultsRegionProps) {
   const { best, all, isPending, isError } = useConnections(params)
@@ -50,23 +54,19 @@ export function ResultsRegion({ params }: ResultsRegionProps) {
     setViewMode('list')
   }
 
-  if (params === null) return null
+  const status = deriveStatus(params, isPending, isError, all.length)
 
-  if (isError) {
+  if (status === 'idle') return null
+
+  if (status === 'loading') return <ResultsListSkeleton />
+
+  if (status === 'error') {
     return (
       <p className="text-[16px] text-[#B80000]">Couldn't load connections. Try again.</p>
     )
   }
 
-  if (isPending) {
-    return (
-      <p aria-live="polite" className="text-[16px] text-slate-500">
-        Loading connections…
-      </p>
-    )
-  }
-
-  if (all.length === 0) {
+  if (status === 'empty') {
     return (
       <div className="flex flex-col items-center gap-1 py-8 text-center">
         <p className="text-[20px] font-semibold text-slate-900">No connections found</p>
