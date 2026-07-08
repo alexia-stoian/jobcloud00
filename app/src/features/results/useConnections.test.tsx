@@ -82,7 +82,7 @@ function windowHandler() {
 
 function makeClient() {
   return new QueryClient({
-    defaultOptions: { queries: { retry: false, staleTime: 60_000 } },
+    defaultOptions: { queries: { retry: false, retryDelay: 0, staleTime: 60_000 } },
   })
 }
 
@@ -141,5 +141,97 @@ describe('useConnections', () => {
 
     await waitFor(() => expect(latest?.isPending).toBe(false))
     expect(latest?.isError).toBe(false)
+  })
+
+  it('surfaces error, isFetching, and refetch alongside the ranked shape', async () => {
+    server.use(windowHandler())
+    const client = makeClient()
+    let latest: UseConnectionsResult | undefined
+
+    render(
+      <QueryClientProvider client={client}>
+        <Probe params={PARAMS} onResult={(r) => (latest = r)} />
+      </QueryClientProvider>,
+    )
+
+    await waitFor(() => expect(latest?.isPending).toBe(false))
+    expect(latest).toHaveProperty('error')
+    expect(typeof latest?.isFetching).toBe('boolean')
+    expect(typeof latest?.refetch).toBe('function')
+  })
+
+  it('does not auto-retry a 429 quota failure (quota-safe, D-05)', async () => {
+    let calls = 0
+    server.use(
+      http.get(CONNECTIONS_URL, () => {
+        calls += 1
+        return new HttpResponse(null, { status: 429 })
+      }),
+    )
+    // retryDelay:0 keeps any bounded auto-retry instant; the hook's own predicate is
+    // the sole retry authority, so no default retry:false is needed here.
+    const client = new QueryClient({
+      defaultOptions: { queries: { retryDelay: 0 } },
+    })
+    let latest: UseConnectionsResult | undefined
+
+    render(
+      <QueryClientProvider client={client}>
+        <Probe params={PARAMS} onResult={(r) => (latest = r)} />
+      </QueryClientProvider>,
+    )
+
+    await waitFor(() => expect(latest?.isError).toBe(true))
+    // 4xx must not fan out a second window fetch → exactly one inner call attempt.
+    expect(calls).toBe(1)
+  })
+
+  it('auto-retries a network/5xx failure at most once (D-05)', async () => {
+    let calls = 0
+    server.use(
+      http.get(CONNECTIONS_URL, () => {
+        calls += 1
+        return new HttpResponse(null, { status: 500 })
+      }),
+    )
+    const client = new QueryClient({
+      defaultOptions: { queries: { retryDelay: 0 } },
+    })
+    let latest: UseConnectionsResult | undefined
+
+    render(
+      <QueryClientProvider client={client}>
+        <Probe params={PARAMS} onResult={(r) => (latest = r)} />
+      </QueryClientProvider>,
+    )
+
+    await waitFor(() => expect(latest?.isError).toBe(true))
+    // One initial attempt + exactly one bounded retry = two inner call attempts,
+    // never the unbounded default of four.
+    expect(calls).toBe(2)
+  })
+
+  it('refetch() re-runs the query and recovers to ranked results on success', async () => {
+    server.use(
+      http.get(CONNECTIONS_URL, () => new HttpResponse(null, { status: 500 })),
+    )
+    const client = makeClient()
+    let latest: UseConnectionsResult | undefined
+
+    render(
+      <QueryClientProvider client={client}>
+        <Probe params={PARAMS} onResult={(r) => (latest = r)} />
+      </QueryClientProvider>,
+    )
+
+    await waitFor(() => expect(latest?.isError).toBe(true))
+    expect(latest?.all).toHaveLength(0)
+
+    server.use(windowHandler())
+    latest!.refetch()
+
+    await waitFor(() => expect(latest!.all.length).toBeGreaterThan(0))
+    expect(latest?.isError).toBe(false)
+    expect(latest?.best).not.toBeNull()
   })
 })

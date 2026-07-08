@@ -8,6 +8,9 @@ export interface UseConnectionsResult {
   all: RankedTrip[]
   isPending: boolean
   isError: boolean
+  error: unknown // ApiError at runtime
+  isFetching: boolean
+  refetch: () => void
 }
 
 /**
@@ -29,5 +32,10 @@ export function useConnections(params: ConnectionParams | null): UseConnectionsR
     all: ranked.all,
     isPending: windowQuery.isPending,
     isError: windowQuery.isError,
+    error: windowQuery.error,
+    isFetching: windowQuery.isFetching,
+    refetch: () => {
+      void windowQuery.refetch()
+    },
   }
 }
