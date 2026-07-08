@@ -25,7 +25,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: Ranking / Scoring Core** - Pure, test-first fewest-distinct-modes ranking with duration guardrail *(planned; built after Phase 3 — see build order note)*
 - [x] **Phase 3: Search UI + Autocomplete** - Station autocomplete, swap, date/time, Leave/Arrive toggle, validation *(built next — depends only on Phase 1)*
 - [x] **Phase 4: Results UI (ranked list + expandable legs)** - Ranked cards with "Simplest" badge, mode icons, and per-leg detail *(depends on Phase 3 + Phase 2)*
-- [ ] **Phase 5: Resilience + Ship** - Loading/empty/error states, graceful API failure handling, static deploy
+- [ ] **Phase 5: Resilience + Ship** - Loading/empty/error states, graceful API failure handling (incl. secondary Trip Map + Trip Weather panels), static deploy
 - [x] **Phase 6: Trip Map** - "Show on map" button under the trip details opens a Leaflet map with the trip drawn as a red polyline, auto-fit zoom (short trips zoom in) *(trial kept — merged to main 2026-07-08)*
 - [ ] **Phase 7: Trip Weather (OPTIONAL / trial)** - "Show weather" button beside the map button lists current weather (emoji + temp) for each mode-change departure city + destination via Open-Meteo *(isolated on branch `feature/trip-weather`; delete the branch to remove entirely)*
 
@@ -160,7 +160,8 @@ Plans:
   1. User sees a distinct loading/skeleton state while a search runs.
   2. Empty / no-connections-found state is shown distinctly from an error state (empty ≠ error, including 200-with-null resolution).
   3. Network, 4xx/5xx, and 429/quota errors show a friendly message with a retry affordance.
-  4. The app builds to static output and loads at a public deployed URL.
+  4. Secondary on-demand panels (Trip Map tiles, Trip Weather / Open-Meteo) degrade gracefully — each has a loading state, an error state with retry, and a no-data fallback, and a failure in either never breaks the results view.
+  5. The app builds to static output and loads at a public deployed URL, with the added external origins (OpenStreetMap tiles, Open-Meteo API) working in production.
 
 **Plans**: TBD
 **UI hint**: yes
@@ -169,7 +170,8 @@ Plans:
 
 - [ ] 05-01: Loading/skeleton + empty vs no-connection vs unresolved-input states
 - [ ] 05-02: Error handling (network vs 4xx/5xx/429 with backoff + retry) + ranking explanation micro-copy
-- [ ] 05-03: Static build + Netlify/Vercel deploy
+- [ ] 05-03: Resilience of secondary panels (Trip Map tiles + Trip Weather/Open-Meteo): loading/error+retry/no-data fallbacks, isolated failures
+- [ ] 05-04: Static build + Netlify/Vercel deploy (verify external origins: OSM tiles + Open-Meteo; check bundle size/code-split Leaflet if needed)
 
 ### Phase 6: Trip Map (OPTIONAL / trial — isolated on `feature/trip-map`)
 
