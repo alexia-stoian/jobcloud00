@@ -233,16 +233,11 @@ Plans:
   3. Platform/Gleis info remains shown; a changed platform is visually emphasized when the API signals it.
   4. Feature is fully removable via the deletable pattern; the core results view is unaffected if removed.
 
-### Phase 9: Trip Occupancy — crowding indicator (OPTIONAL / deletable — isolated on `feature/trip-occupancy`)
+### Phase 9: Trip Occupancy — crowding indicator (REMOVED 2026-07-08)
 
-**Goal**: Each connection optionally shows a low/medium/high occupancy indicator (1st/2nd class) when the API provides `capacity1st`/`capacity2nd`.
-**Depends on**: Phase 4
-**Deletability**: Feature lives in `app/src/features/occupancy/` (pure `occupancyLook` mapper + `OccupancyIndicator` component). Core touch-points: an additive nullish `capacity1st`/`capacity2nd` on `ConnectionSchema` in `api/types.ts` (marked) + a single marked render block in `ConnectionCard.tsx`. The indicator renders ONLY when data is present (the API often returns empty). Delete folder + marked lines to remove.
-**Success Criteria**:
+**Status**: REMOVED. Built and merged, then deleted at the user's request because the free transport.opendata.ch API returns **no capacity/occupancy data** on any route (probed 6+ routes — `capacity1st`/`capacity2nd` always empty; SBB deprecated that feed). The indicator would never render in practice. Removal was clean via the deletable pattern (deleted `features/occupancy/`, reverted the marked `ConnectionCard.tsx` + `api/types.ts` wire-ins); all other phases intact.
 
-  1. When `capacity2nd` (and/or `capacity1st`) is present, the card shows a compact occupancy indicator (low/medium/high) with an accessible label.
-  2. When capacity data is absent/empty (the common case), nothing is shown — no layout shift, no placeholder.
-  3. Feature is fully removable via the deletable pattern; the schema addition is additive and optional.
+_Original goal (for reference): Each connection optionally shows a low/medium/high occupancy indicator (1st/2nd class) when the API provides `capacity1st`/`capacity2nd`._
 
 ### Phase 10: Trip Calendar export — .ics (OPTIONAL / deletable — isolated on `feature/trip-calendar`)
 
@@ -272,5 +267,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 6. Trip Map (optional, branch `feature/trip-map`) | 3/3 | Kept (merged to main) | 2026-07-08 |
 | 7. Trip Weather (optional, branch `feature/trip-weather`) | 3/3 | Kept (merged to main) | 2026-07-08 |
 | 8. Trip Realtime — delays + platform (optional, `feature/trip-realtime`) | 1/1 | Kept (merged to main) | 2026-07-08 |
-| 9. Trip Occupancy — crowding (optional, `feature/trip-occupancy`) | 1/1 | Kept (merged to main) | 2026-07-08 |
+| 9. Trip Occupancy — crowding (REMOVED) | — | Removed (API returns no capacity data) | 2026-07-08 |
 | 10. Trip Calendar — .ics export (optional, `feature/trip-calendar`) | 1/1 | Kept (merged to main) | 2026-07-08 |

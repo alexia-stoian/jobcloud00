@@ -5,15 +5,15 @@ milestone_name: milestone
 current_phase: 5
 current_phase_name: Resilience + Ship
 status: in_progress
-stopped_at: Phases 8/9/10 (realtime, occupancy, calendar) built in parallel via worktrees, merged to main. 236 tests pass, build clean. Awaiting user localhost review.
-last_updated: "2026-07-08T11:34:00.000Z"
+stopped_at: Phase 9 (occupancy) removed at user request — API returns no capacity data. Phases 8 (delays) + 10 (calendar) kept. 228 tests pass, build clean. Awaiting user localhost review.
+last_updated: "2026-07-08T11:41:00.000Z"
 last_activity: 2026-07-08
-last_activity_desc: Built + merged Phases 8 (delays/platform), 9 (occupancy), 10 (calendar .ics) as deletable features. 236 tests pass, tsc/lint/build clean.
+last_activity_desc: Removed Phase 9 (Trip Occupancy) cleanly via deletable pattern — free API provides no occupancy data on any route. 228 tests pass, tsc/lint/build clean.
 progress:
   total_phases: 10
-  completed_phases: 9
-  total_plans: 26
-  completed_plans: 25
+  completed_phases: 8
+  total_plans: 25
+  completed_plans: 24
   percent: 96
 ---
 
