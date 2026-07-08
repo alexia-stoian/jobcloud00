@@ -128,6 +128,11 @@ describe('DetailPanel', () => {
     expect(screen.getByRole('heading', { name: 'Details' })).toBeInTheDocument()
   })
 
+  it('renders the trip calendar export button', () => {
+    renderWithClient(<DetailPanel trip={trip()} />)
+    expect(screen.getByRole('button', { name: 'Add to calendar' })).toBeInTheDocument()
+  })
+
   it('isolates a render throw in the map panel — sibling weather panel and header/details survive', () => {
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
     flags.mapThrows = true
