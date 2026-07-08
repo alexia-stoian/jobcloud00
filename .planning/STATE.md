@@ -4,15 +4,15 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 4
 current_phase_name: Results UI (ranked list + expandable legs)
-status: planning
-stopped_at: Phase 4 CONTEXT + UI-SPEC (approved) + RESEARCH done — next step is spawning gsd-planner to write 04-01..04-04 PLAN.md
-last_updated: "2026-07-07T18:00:00.000Z"
-last_activity: 2026-07-07
-last_activity_desc: Phase 4 discussed, UI-SPEC approved (6/6), research complete; paused before planning
+status: planned
+stopped_at: Phase 4 plans 04-01..04-04 written and plan-checker APPROVED (0 blockers) — ready for /gsd-execute-phase 4
+last_updated: "2026-07-08T09:00:00.000Z"
+last_activity: 2026-07-08
+last_activity_desc: Phase 4 plans created (04-01..04-04) and verified by gsd-plan-checker (APPROVED, 0 blockers, 2 non-blocking warnings)
 progress:
   total_phases: 5
   completed_phases: 3
-  total_plans: 9
+  total_plans: 13
   completed_plans: 9
   percent: 60
 ---
@@ -88,7 +88,7 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-07
-Stopped at: Phase 4 planning — CONTEXT, approved UI-SPEC (6/6), and RESEARCH all done. Paused BEFORE spawning gsd-planner.
-Resume: run `/gsd-plan-phase 4` (or resume the plan-phase workflow) — it will detect existing CONTEXT/UI-SPEC/RESEARCH and go straight to spawning gsd-planner → gsd-plan-checker to produce 04-01..04-04 PLAN.md. Then `/gsd-execute-phase 4`.
-Resume file: .planning/phases/04-results-ui-ranked-list-expandable-legs/04-RESEARCH.md
+Last session: 2026-07-08
+Stopped at: Phase 4 fully planned — 04-01..04-04 PLAN.md written and plan-checker APPROVED (0 blockers, 2 non-blocking warnings). Ready to build.
+Resume: run `/gsd-execute-phase 4`. Wave 1 = 04-01 + 04-03, Wave 2 = 04-02, Wave 3 = 04-04. (Copilot runtime: build each task SEQUENTIAL INLINE, no gsd-executor subagents.)
+Resume file: .planning/phases/04-results-ui-ranked-list-expandable-legs/04-01-PLAN.md
