@@ -5,7 +5,7 @@ import { StationInput } from './StationInput.tsx'
 import { DateTimePicker } from './DateTimePicker.tsx'
 import { LeaveArriveToggle } from './LeaveArriveToggle.tsx'
 import { SwapButton } from './SwapButton.tsx'
-import { DebugResults } from './DebugResults.tsx'
+import { ResultsRegion } from '../results/ResultsRegion.tsx'
 import { SearchIcon } from './icons.tsx'
 import {
   canSubmit,
@@ -22,7 +22,7 @@ function toStation(id: string | null, name: string): Station | null {
  * Persistent top search bar (D-01): composes the autocomplete From/To fields,
  * ⇅ swap, datetime picker, Leave/Arrive toggle, and the primary Search button
  * over a useReducer-backed form (D-13). On a valid submit it forwards the
- * connection params to the throwaway DebugResults panel (D-14).
+ * connection params to the ranked ResultsRegion (master-detail results UI).
  */
 export function SearchBar() {
   const [state, dispatch] = useReducer(
@@ -142,7 +142,7 @@ export function SearchBar() {
       </form>
 
       <div className="mx-auto max-w-6xl p-4 md:px-8">
-        <DebugResults params={submittedParams} />
+        <ResultsRegion params={submittedParams} />
       </div>
     </>
   )

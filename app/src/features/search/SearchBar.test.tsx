@@ -82,7 +82,9 @@ describe('SearchBar', () => {
     await user.click(screen.getByRole('button', { name: 'Search connections' }))
 
     expect(await screen.findByText('Add a destination.')).toBeInTheDocument()
-    expect(screen.queryByTestId('debug-results')).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('listbox', { name: 'Connections' }),
+    ).not.toBeInTheDocument()
   })
 
   it('submitting identical stations shows the different-stations error (D-11)', async () => {
@@ -98,7 +100,9 @@ describe('SearchBar', () => {
       (await screen.findAllByText('Start and destination must be different.'))
         .length,
     ).toBeGreaterThan(0)
-    expect(screen.queryByTestId('debug-results')).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('listbox', { name: 'Connections' }),
+    ).not.toBeInTheDocument()
   })
 
   it('swaps the resolved From/To stations in one click (D-10)', async () => {
@@ -119,7 +123,7 @@ describe('SearchBar', () => {
     expect(screen.getByRole('combobox', { name: 'To' })).toHaveValue('Zürich HB')
   })
 
-  it('renders DebugResults on a valid submit (SEARCH-06)', async () => {
+  it('renders ranked results on a valid submit (SEARCH-06)', async () => {
     server.use(...handlers)
     const user = userEvent.setup()
     render(<SearchBar />, { wrapper: makeWrapper() })
@@ -131,6 +135,8 @@ describe('SearchBar', () => {
     await waitFor(() => expect(search).toHaveAttribute('aria-disabled', 'false'))
     await user.click(search)
 
-    expect(await screen.findByTestId('debug-results')).toBeInTheDocument()
+    expect(
+      await screen.findByRole('listbox', { name: 'Connections' }),
+    ).toBeInTheDocument()
   })
 })

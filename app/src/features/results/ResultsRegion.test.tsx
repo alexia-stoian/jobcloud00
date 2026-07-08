@@ -1,0 +1,150 @@
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { http, HttpResponse } from 'msw'
+import { describe, expect, it } from 'vitest'
+import type { ReactNode } from 'react'
+import { server } from '../../test/setup.ts'
+import type { Connection } from '../../api/types.ts'
+import type { ConnectionParams } from '../../api/connections.ts'
+import { ResultsRegion } from './ResultsRegion.tsx'
+import { zurichWallClockToEpoch } from './fetchConnectionWindow.ts'
+
+const CONNECTIONS_URL = 'https://transport.opendata.ch/v1/connections'
+const HOUR = 3600
+const ANCHOR_DATE = '2026-07-07'
+const ANCHOR_TIME = '10:00'
+const ANCHOR_EPOCH = zurichWallClockToEpoch(ANCHOR_DATE, ANCHOR_TIME)
+
+function checkpoint(depTs: number | null, arrTs: number | null) {
+  return {
+    station: { id: '1', name: 'S', coordinate: null, icon: null },
+    departure: null,
+    arrival: null,
+    departureTimestamp: depTs,
+    arrivalTimestamp: arrTs,
+    delay: null,
+    platform: null,
+  }
+}
+
+function makeConn(depEpoch: number, categories: string[]): Connection {
+  const arrEpoch = depEpoch + 30 * 60
+  return {
+    from: checkpoint(depEpoch, null),
+    to: checkpoint(null, arrEpoch),
+    duration: '00d00:30:00',
+    transfers: categories.length - 1,
+    products: categories,
+    sections: categories.map((category, i) => ({
+      journey: {
+        name: `${category}${depEpoch}-${i}`,
+        category,
+        categoryCode: null,
+        number: '1',
+        operator: 'SBB',
+        to: 'B',
+        passList: [],
+      },
+      walk: null,
+      departure: checkpoint(depEpoch, null),
+      arrival: checkpoint(null, arrEpoch),
+    })),
+  }
+}
+
+function windowHandler() {
+  // 09:00 two-mode, 10:00 single-mode (best), 11:00 two-mode
+  const universe = [
+    makeConn(ANCHOR_EPOCH - HOUR, ['IC', 'B']),
+    makeConn(ANCHOR_EPOCH, ['IC']),
+    makeConn(ANCHOR_EPOCH + HOUR, ['IC', 'B']),
+  ]
+  return http.get(CONNECTIONS_URL, ({ request }) => {
+    const url = new URL(request.url)
+    const cursor = zurichWallClockToEpoch(
+      url.searchParams.get('date') ?? '',
+      url.searchParams.get('time') ?? '',
+    )
+    const isArrival = url.searchParams.get('isArrivalTime') === '1'
+    const matches = isArrival
+      ? universe.filter((c) => c.from.departureTimestamp! <= cursor)
+      : universe.filter((c) => c.from.departureTimestamp! >= cursor)
+    return HttpResponse.json({ connections: matches })
+  })
+}
+
+function makeWrapper() {
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  })
+  return function Wrapper({ children }: { children: ReactNode }) {
+    return <QueryClientProvider client={client}>{children}</QueryClientProvider>
+  }
+}
+
+const PARAMS: ConnectionParams = {
+  from: 'A',
+  to: 'B',
+  date: ANCHOR_DATE,
+  time: ANCHOR_TIME,
+  isArrivalTime: 0,
+}
+
+describe('ResultsRegion', () => {
+  it('renders both the list and the detail, with the best trip auto-selected (D-08)', async () => {
+    server.use(windowHandler())
+    render(<ResultsRegion params={PARAMS} />, { wrapper: makeWrapper() })
+
+    expect(
+      await screen.findByRole('listbox', { name: 'Connections' }),
+    ).toBeInTheDocument()
+    // Best is the single-mode 10:00 trip → its detail region is shown on first render.
+    const detail = screen.getByRole('region', { name: '10:00 → 10:30' })
+    expect(within(detail).getByText('Simplest')).toBeInTheDocument()
+  })
+
+  it('swaps the detail when another card is selected', async () => {
+    server.use(windowHandler())
+    const user = userEvent.setup()
+    render(<ResultsRegion params={PARAMS} />, { wrapper: makeWrapper() })
+
+    await screen.findByRole('listbox', { name: 'Connections' })
+    // Select the 09:00 card (first option).
+    const options = screen.getAllByRole('option')
+    await user.click(options[0]!)
+
+    expect(
+      await screen.findByRole('region', { name: '09:00 → 09:30' }),
+    ).toBeInTheDocument()
+  })
+
+  it('shows the loading floor before data resolves', () => {
+    server.use(windowHandler())
+    render(<ResultsRegion params={PARAMS} />, { wrapper: makeWrapper() })
+    expect(screen.getByText('Loading connections…')).toBeInTheDocument()
+  })
+
+  it('shows the empty floor when no connections are found', async () => {
+    server.use(http.get(CONNECTIONS_URL, () => HttpResponse.json({ connections: [] })))
+    render(<ResultsRegion params={PARAMS} />, { wrapper: makeWrapper() })
+    expect(await screen.findByText('No connections found')).toBeInTheDocument()
+  })
+
+  it('shows the failure floor on a load error', async () => {
+    server.use(
+      http.get(CONNECTIONS_URL, () => new HttpResponse(null, { status: 500 })),
+    )
+    render(<ResultsRegion params={PARAMS} />, { wrapper: makeWrapper() })
+    expect(
+      await screen.findByText("Couldn't load connections. Try again."),
+    ).toBeInTheDocument()
+  })
+
+  it('renders nothing when params is null', () => {
+    const { container } = render(<ResultsRegion params={null} />, {
+      wrapper: makeWrapper(),
+    })
+    expect(container).toBeEmptyDOMElement()
+  })
+})
