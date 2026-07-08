@@ -1,6 +1,10 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import type { Connection } from '../../api/types.ts'
-import { TripMap } from './TripMap.tsx'
+
+// Leaflet + react-leaflet + leaflet CSS live inside TripMap.tsx; lazy-load it (D-09) so Rollup
+// emits a separate on-demand chunk fetched only when the map is opened. This stays the single
+// import site for TripMap, so the deletable-feature pattern is preserved.
+const TripMap = lazy(() => import('./TripMap.tsx').then((m) => ({ default: m.TripMap })))
 
 export interface TripMapSectionProps {
   connection: Connection
@@ -25,7 +29,11 @@ export function TripMapSection({ connection }: TripMapSectionProps) {
       >
         {open ? 'Hide map' : 'Show on map'}
       </button>
-      {open && <TripMap connection={connection} />}
+      {open && (
+        <Suspense fallback={<div className="h-[360px] animate-pulse rounded-lg bg-slate-100" />}>
+          <TripMap connection={connection} />
+        </Suspense>
+      )}
     </div>
   )
 }

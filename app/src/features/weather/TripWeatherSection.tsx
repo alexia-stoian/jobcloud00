@@ -16,7 +16,7 @@ export interface TripWeatherSectionProps {
  */
 export function TripWeatherSection({ connection }: TripWeatherSectionProps) {
   const [open, setOpen] = useState(false)
-  const { data, isPending, isError } = useTripWeather(connection, open)
+  const { data, isPending, isError, refetch } = useTripWeather(connection, open)
 
   return (
     <div className="flex flex-col gap-3">
@@ -32,7 +32,18 @@ export function TripWeatherSection({ connection }: TripWeatherSectionProps) {
       {open && (
         <div className="rounded-lg border border-slate-200 p-3">
           {isError && (
-            <p className="text-[14px] text-[#B80000]">Couldn't load weather. Try again.</p>
+            <div className="flex flex-col items-start gap-2">
+              <p className="text-[14px] text-[#B80000]">Couldn't load weather.</p>
+              <button
+                type="button"
+                onClick={() => {
+                  void refetch()
+                }}
+                className="inline-flex w-fit items-center gap-2 rounded-lg border border-[#EB0000] px-3 py-1.5 text-[13px] font-semibold text-[#EB0000] outline-none hover:bg-[#EB0000] hover:text-white focus-visible:ring-2 focus-visible:ring-[#EB0000] focus-visible:ring-offset-2"
+              >
+                Try again
+              </button>
+            </div>
           )}
           {!isError && isPending && (
             <p aria-live="polite" className="text-[14px] text-slate-500">
