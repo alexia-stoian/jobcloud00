@@ -76,7 +76,7 @@ function windowHandler() {
 
 function makeWrapper() {
   const client = new QueryClient({
-    defaultOptions: { queries: { retry: false } },
+    defaultOptions: { queries: { retry: false, retryDelay: 0 } },
   })
   return function Wrapper({ children }: { children: ReactNode }) {
     return <QueryClientProvider client={client}>{children}</QueryClientProvider>
@@ -135,14 +135,48 @@ describe('ResultsRegion', () => {
     expect(await screen.findByText('No connections found')).toBeInTheDocument()
   })
 
-  it('shows the failure floor on a load error', async () => {
+  it('shows friendly copy and a working Retry button on a load error', async () => {
     server.use(
       http.get(CONNECTIONS_URL, () => new HttpResponse(null, { status: 500 })),
     )
     render(<ResultsRegion params={PARAMS} />, { wrapper: makeWrapper() })
     expect(
-      await screen.findByText("Couldn't load connections. Try again."),
+      await screen.findByText("Couldn't load connections. Please try again."),
     ).toBeInTheDocument()
+    expect(
+      await screen.findByRole('button', { name: /try again/i }),
+    ).toBeInTheDocument()
+  })
+
+  it('retries on click and recovers to the results listbox on success', async () => {
+    server.use(
+      http.get(CONNECTIONS_URL, () => new HttpResponse(null, { status: 500 })),
+    )
+    const user = userEvent.setup()
+    render(<ResultsRegion params={PARAMS} />, { wrapper: makeWrapper() })
+
+    const retry = await screen.findByRole('button', { name: /try again/i })
+    // Swap to a success handler, then click Retry.
+    server.use(windowHandler())
+    await user.click(retry)
+
+    expect(
+      await screen.findByRole('listbox', { name: 'Connections' }),
+    ).toBeInTheDocument()
+  })
+
+  it('shows the "too many requests" copy on a 429 without leaking a status code', async () => {
+    server.use(
+      http.get(CONNECTIONS_URL, () => new HttpResponse(null, { status: 429 })),
+    )
+    render(<ResultsRegion params={PARAMS} />, { wrapper: makeWrapper() })
+
+    const message = await screen.findByText(/too many requests/i)
+    expect(message).toBeInTheDocument()
+    // No raw status code leaks into the visible error region (D-04 no-leak).
+    expect(message.textContent ?? '').not.toMatch(/\d/)
+    expect(screen.queryByText(/429/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/500/)).not.toBeInTheDocument()
   })
 
   it('renders nothing when params is null', () => {

@@ -7,6 +7,7 @@ import { connectionCardId } from './resultsText.ts'
 import { zurichWallClockToEpoch } from './fetchConnectionWindow.ts'
 import { deriveStatus } from './deriveStatus.ts'
 import { ResultsListSkeleton } from './ResultsListSkeleton.tsx'
+import { connectionErrorCopy } from './connectionErrorCopy.ts'
 
 export interface ResultsRegionProps {
   params: ConnectionParams | null
@@ -21,11 +22,13 @@ type ViewMode = 'list' | 'detail'
  * search the trip departing earliest at/after the requested time is auto-selected so the detail is
  * never empty (D-08) — derived via a render-phase state sync (NOT a setState-in-effect). Renders
  * exactly one of five mutually-exclusive states via a single `status` discriminant (D-01):
- * idle → nothing, loading → animate-pulse skeleton (D-02), error → friendly floor, empty →
- * distinct no-connections block, ready → master-detail. Retry copy/affordance is added in 05-02.
+ * idle → nothing, loading → animate-pulse skeleton (D-02), error → friendly copy + a real Retry
+ * button that refetch()es and disables while in-flight (D-03/D-04), empty → distinct
+ * no-connections block, ready → master-detail.
  */
 export function ResultsRegion({ params }: ResultsRegionProps) {
-  const { best, all, isPending, isError } = useConnections(params)
+  const { best, all, isPending, isError, error, refetch, isFetching } =
+    useConnections(params)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [viewMode, setViewMode] = useState<ViewMode>('list')
   const [syncedKey, setSyncedKey] = useState<string | null>(null)
@@ -62,7 +65,18 @@ export function ResultsRegion({ params }: ResultsRegionProps) {
 
   if (status === 'error') {
     return (
-      <p className="text-[16px] text-[#B80000]">Couldn't load connections. Try again.</p>
+      <div className="flex flex-col items-start gap-3 py-6">
+        <p className="text-[16px] text-slate-900">{connectionErrorCopy(error)}</p>
+        <button
+          type="button"
+          onClick={() => refetch()}
+          disabled={isFetching}
+          aria-busy={isFetching}
+          className="rounded-lg border border-[#EB0000] px-4 py-2 text-[14px] font-semibold text-[#EB0000] hover:bg-[#EB0000] hover:text-white disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-[#EB0000] focus-visible:ring-offset-2"
+        >
+          {isFetching ? 'Retrying…' : 'Try again'}
+        </button>
+      </div>
     )
   }
 
