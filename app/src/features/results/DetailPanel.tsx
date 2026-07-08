@@ -3,6 +3,8 @@ import { formatDuration } from '../../lib/time/duration.ts'
 import { ModeIconGroup } from './ModeIconGroup.tsx'
 import { LegList } from './LegList.tsx'
 import { formatChanges, formatClock } from './resultsText.ts'
+// --- Phase 6 (Trip Map) wire-in — delete this import + the <TripMapSection> below to remove ---
+import { TripMapSection } from '../map/TripMapSection.tsx'
 
 export interface DetailPanelProps {
   trip: RankedTrip
@@ -37,6 +39,9 @@ export function DetailPanel({ trip }: DetailPanelProps) {
         <h3 className="text-[14px] font-semibold text-slate-900">Details</h3>
         <LegList breakdown={trip.breakdown} />
       </div>
+
+      {/* --- Phase 6 (Trip Map): map button + view below the details. Delete to remove. --- */}
+      <TripMapSection connection={trip.connection} />
     </section>
   )
 }
