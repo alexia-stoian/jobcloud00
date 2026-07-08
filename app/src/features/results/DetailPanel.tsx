@@ -7,6 +7,8 @@ import { formatChanges, formatClock } from './resultsText.ts'
 import { TripMapSection } from '../map/TripMapSection.tsx'
 // --- Phase 7 (Trip Weather) wire-in — delete this import + the <TripWeatherSection> below to remove ---
 import { TripWeatherSection } from '../weather/TripWeatherSection.tsx'
+// --- Phase 6/7 wire-in: per-panel ErrorBoundary isolation (D-07) — removed with the block below ---
+import { ErrorBoundary } from '../../ui/ErrorBoundary.tsx'
 
 export interface DetailPanelProps {
   trip: RankedTrip
@@ -46,11 +48,21 @@ export function DetailPanel({ trip }: DetailPanelProps) {
       <div className="flex flex-wrap items-start gap-3">
         {/* Phase 6 (Trip Map): delete this block to remove. */}
         <div className="min-w-[260px] flex-1">
-          <TripMapSection connection={trip.connection} />
+          <ErrorBoundary
+            fallback={<p className="text-[14px] text-slate-500">Map isn't available right now.</p>}
+          >
+            <TripMapSection connection={trip.connection} />
+          </ErrorBoundary>
         </div>
         {/* Phase 7 (Trip Weather): delete this block to remove. */}
         <div className="min-w-[260px] flex-1">
-          <TripWeatherSection connection={trip.connection} />
+          <ErrorBoundary
+            fallback={
+              <p className="text-[14px] text-slate-500">Weather isn't available right now.</p>
+            }
+          >
+            <TripWeatherSection connection={trip.connection} />
+          </ErrorBoundary>
         </div>
       </div>
     </section>

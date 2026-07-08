@@ -1,10 +1,26 @@
 import { render, screen } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { ReactNode } from 'react'
 import type { Connection, Section } from '../../api/types.ts'
 import type { RankedTrip, SectionBreakdown } from '../../lib/scoring/rank.ts'
 import { DetailPanel } from './DetailPanel.tsx'
+
+// Mock the map panel so one isolation test can force a render throw inside it while the real
+// component is used everywhere else (flag defaults to false → delegates to the real section).
+const flags = vi.hoisted(() => ({ mapThrows: false }))
+vi.mock('../map/TripMapSection.tsx', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../map/TripMapSection.tsx')>()
+  function MockTripMapSection(props: { connection: Connection }) {
+    if (flags.mapThrows) throw new Error('map render boom')
+    return <actual.TripMapSection {...props} />
+  }
+  return { TripMapSection: MockTripMapSection }
+})
+
+afterEach(() => {
+  flags.mapThrows = false
+})
 
 function renderWithClient(ui: ReactNode) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
@@ -102,5 +118,31 @@ describe('DetailPanel', () => {
   it('is a labelled region named by the trip time range', () => {
     renderWithClient(<DetailPanel trip={trip()} />)
     expect(screen.getByRole('region', { name: '08:00 → 08:56' })).toBeInTheDocument()
+  })
+
+  it('renders the map and weather panels independently alongside the header/details', () => {
+    renderWithClient(<DetailPanel trip={trip()} />)
+    expect(screen.getByRole('button', { name: 'Show on map' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Show weather' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: '08:00 → 08:56' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Details' })).toBeInTheDocument()
+  })
+
+  it('isolates a render throw in the map panel — sibling weather panel and header/details survive', () => {
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    flags.mapThrows = true
+
+    renderWithClient(<DetailPanel trip={trip()} />)
+
+    // The throwing map panel degrades to its own inline fallback…
+    expect(screen.getByText("Map isn't available right now.")).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Show on map' })).not.toBeInTheDocument()
+    // …while the sibling weather panel and the core header/details remain intact.
+    expect(screen.getByRole('button', { name: 'Show weather' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: '08:00 → 08:56' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Details' })).toBeInTheDocument()
+    expect(screen.getByText('IC 8')).toBeInTheDocument()
+
+    spy.mockRestore()
   })
 })
