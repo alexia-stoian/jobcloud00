@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { ModeClass } from '../../lib/scoring/modes.ts'
 import { ModeIcon, WalkIcon } from './icons.tsx'
 
-const MODES: ModeClass[] = ['TRAIN', 'BUS', 'TRAM', 'BOAT', 'CABLE', 'OTHER']
+const MODES: ModeClass[] = ['TRAIN', 'BUS', 'TRAM', 'METRO', 'BOAT', 'CABLE', 'OTHER']
 
 describe('ModeIcon', () => {
   it.each(MODES)('renders an <svg> for mode %s', (mode) => {

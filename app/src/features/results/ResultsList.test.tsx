@@ -87,13 +87,13 @@ describe('ResultsList', () => {
     expect(options[2]).toHaveTextContent('10:00 → 10:30')
   })
 
-  it('shows exactly one Simplest badge in the whole list, in place', () => {
+  it('shows exactly one Fastest badge in the whole list, in place', () => {
     const all = rankedTrips()
     render(<Harness all={all} requestedEpoch={BASE} initialSelected={connectionCardId(all[0]!)} />)
-    expect(screen.getAllByText('Simplest')).toHaveLength(1)
+    expect(screen.getAllByText('Fastest')).toHaveLength(1)
     // best is the single-mode 09:00 trip, still in its chronological position (index 1)
     const options = screen.getAllByRole('option')
-    expect(options[1]).toHaveTextContent('Simplest')
+    expect(options[1]).toHaveTextContent('Fastest')
   })
 
   it('ArrowDown/ArrowUp/Home/End move the selected card', () => {

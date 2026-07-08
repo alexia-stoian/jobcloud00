@@ -33,7 +33,7 @@ export function ModeIconGroup({ connection, transfers }: ModeIconGroupProps) {
     <span
       role="group"
       aria-label={label}
-      className="inline-flex items-center gap-1 text-slate-600"
+      className="inline-flex flex-wrap items-center gap-1 text-slate-600"
     >
       {visible.map((mode, i) => (
         <ModeIcon key={`${mode}-${i}`} mode={mode} size={18} />

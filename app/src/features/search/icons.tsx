@@ -53,6 +53,16 @@ function TramIcon(props: IconProps) {
   )
 }
 
+/** International metro/underground mark: an "M" inside a rounded square. */
+function MetroIcon(props: IconProps) {
+  return (
+    <svg {...baseProps(props)}>
+      <rect x="4" y="4" width="16" height="16" rx="3.5" />
+      <path d="M8 16V9l4 4 4-4v7" />
+    </svg>
+  )
+}
+
 function BusIcon(props: IconProps) {
   return (
     <svg {...baseProps(props)}>
@@ -112,6 +122,7 @@ const MODE_ICON: Record<ModeClass, (props: IconProps) => React.JSX.Element> = {
   TRAIN: TrainIcon,
   BUS: BusIcon,
   TRAM: TramIcon,
+  METRO: MetroIcon,
   BOAT: BoatIcon,
   CABLE: CableIcon,
   OTHER: OtherIcon,

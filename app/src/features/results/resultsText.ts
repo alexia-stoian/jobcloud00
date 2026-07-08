@@ -12,6 +12,7 @@ export const MODE_LABEL: Record<ModeClass, string> = {
   TRAIN: 'Train',
   BUS: 'Bus',
   TRAM: 'Tram',
+  METRO: 'Metro',
   BOAT: 'Boat',
   CABLE: 'Cable car',
   OTHER: 'Other',

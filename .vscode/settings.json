@@ -1,0 +1,89 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^node \\.github\\\\gsd-core\\\\bin\\\\gsd-tools\\.cjs query config-get workflow\\.discuss_mode 2>\\$null$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "ForEach-Object": true,
+        "New-Item": true,
+        "Out-Null": true,
+        "Test-Path": true,
+        "git add": true,
+        "git commit": true,
+        "/^node \\.github\\\\gsd-core\\\\bin\\\\gsd-tools\\.cjs query init\\.plan-phase 3 2>\\$null$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^Write-Output \"===UI GATE===\"; node \\.github\\\\gsd-core\\\\bin\\\\gsd-tools\\.cjs check ui-plan-gate 3 --raw 2>\\$null; Write-Output \"===ui_phase===\"; node \\.github\\\\gsd-core\\\\bin\\\\gsd-tools\\.cjs query config-get workflow\\.ui_phase 2>\\$null; Write-Output \"===ui_safety_gate===\"; node \\.github\\\\gsd-core\\\\bin\\\\gsd-tools\\.cjs query config-get workflow\\.ui_safety_gate 2>\\$null$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^Write-Output \"===UI RESEARCHER SKILLS===\"; node \\.github\\\\gsd-core\\\\bin\\\\gsd-tools\\.cjs query agent-skills gsd-ui-researcher 2>\\$null; Write-Output \"===TEMPLATE EXISTS===\"; Test-Path \\.github\\\\gsd-core\\\\templates\\\\UI-SPEC\\.md$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^node \\.github\\\\gsd-core\\\\bin\\\\gsd-tools\\.cjs query agent-skills gsd-ui-checker 2>\\$null \\| Select-Object -First 3; Write-Output \"===exists===\"; Test-Path \\.planning\\\\phases\\\\03-search-ui-autocomplete\\\\03-UI-SPEC\\.md$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^Write-Output \"===UI GATE===\"; node \\.github\\\\gsd-core\\\\bin\\\\gsd-tools\\.cjs check ui-plan-gate 3 --raw 2>\\$null$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "Set-Content": true,
+        "/^\\$t = \"\\.github\\\\gsd-core\\\\bin\\\\gsd-tools\\.cjs\"; if \\(Test-Path \\$t\\) \\{ foreach \\(\\$p in @\\(\"03-01\",\"03-02\",\"03-03\"\\)\\) \\{ \\$path = \"\\.planning\\\\phases\\\\03-search-ui-autocomplete\\\\\\$p-PLAN\\.md\"; Write-Output \"=== \\$p frontmatter ===\"; node \\$t query frontmatter\\.validate \\$path --schema plan; Write-Output \"=== \\$p structure ===\"; node \\$t query verify\\.plan-structure \\$path \\} \\} else \\{ \"gsd-tools not found at \\$t\" \\}$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^Write-Output \"===DECISION COVERAGE===\"; node \\.github\\\\gsd-core\\\\bin\\\\gsd-tools\\.cjs query check\\.decision-coverage-plan \"\\.planning/phases/03-search-ui-autocomplete\" \"\\.planning/phases/03-search-ui-autocomplete/03-CONTEXT\\.md\" 2>\\$null$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^node \\.github\\\\gsd-core\\\\bin\\\\gsd-tools\\.cjs query check\\.decision-coverage-plan \"\\.planning/phases/03-search-ui-autocomplete\" \"\\.planning/phases/03-search-ui-autocomplete/03-CONTEXT\\.md\" 2>\\$null$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^Write-Output \"===PLANNED===\"; node \\.github\\\\gsd-core\\\\bin\\\\gsd-tools\\.cjs query state\\.planned-phase --phase 03 --name \"search-ui-autocomplete\" --plans 3 2>\\$null; Write-Output \"===ANNOTATE===\"; node \\.github\\\\gsd-core\\\\bin\\\\gsd-tools\\.cjs query roadmap\\.annotate-dependencies 03 2>\\$null$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "git -c user.name=\"Alexia": true,
+        "/^node \\.github\\\\gsd-core\\\\bin\\\\gsd-tools\\.cjs query init\\.execute-phase --phase 3 2>\\$null$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^node \\.github\\\\gsd-core\\\\bin\\\\gsd-tools\\.cjs query init\\.execute-phase --phase 03 2>\\$null \\| Select-String -Pattern 'phase_found\\|phase_dir\\|plan_count\\|incomplete_count'$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^Write-Output \"===get-phase 3===\"; node \\.github\\\\gsd-core\\\\bin\\\\gsd-tools\\.cjs query roadmap\\.get-phase 3 2>\\$null; Write-Output \"===get-phase 03===\"; node \\.github\\\\gsd-core\\\\bin\\\\gsd-tools\\.cjs query roadmap\\.get-phase 03 2>\\$null$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^node \\.github\\\\gsd-core\\\\bin\\\\gsd-tools\\.cjs query init\\.execute-phase --phase 3 2>\\$null \\| Select-String -Pattern 'phase_found\\|phase_dir\\|phase_name\\|plan_count\\|incomplete_count\\|parallelization\\|verifier_enabled\\|tdd_mode'$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^node \\.github\\\\gsd-core\\\\bin\\\\gsd-tools\\.cjs query init\\.execute-phase 3 2>\\$null \\| Select-String -Pattern 'phase_found\\|phase_dir\\|phase_name\\|phase_slug\\|phase_req_ids\\|plan_count\\|incomplete_count\\|\"incomplete_plans\"\\|\"plans\"'$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^node \\.github\\\\gsd-core\\\\bin\\\\gsd-tools\\.cjs query init\\.execute-phase 3 2>\\$null \\| node -e \"let s='';process\\.stdin\\.on\\('data',d=>s\\+=d\\)\\.on\\('end',\\(\\)=>\\{const j=JSON\\.parse\\(s\\);console\\.log\\('PLANS:'\\);j\\.plans\\.forEach\\(p=>console\\.log\\(JSON\\.stringify\\(p\\)\\)\\);console\\.log\\('INCOMPLETE:',JSON\\.stringify\\(j\\.incomplete_plans\\)\\);console\\.log\\('branch:',j\\.branch_name,'branching:',j\\.branching_strategy\\);\\}\\)\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "npx vitest": true,
+        "npx tsc": true,
+        "npx eslint": true,
+        "npm run build": true,
+        "npm run dev": true,
+        "/^cd app; node \\.\\.\\\\\\.github\\\\gsd-core\\\\bin\\\\gsd-tools\\.cjs query verification\\.status \\.\\.\\\\\\.planning\\\\phases\\\\03-search-ui-autocomplete 2>\\$null; cd \\.\\.$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^node \\.github\\\\gsd-core\\\\bin\\\\gsd-tools\\.cjs query init\\.execute-phase 2 2>\\$null$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

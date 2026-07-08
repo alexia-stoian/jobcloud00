@@ -101,7 +101,7 @@ describe('ResultsRegion', () => {
     ).toBeInTheDocument()
     // Best is the single-mode 10:00 trip → its detail region is shown on first render.
     const detail = screen.getByRole('region', { name: '10:00 → 10:30' })
-    expect(within(detail).getByText('Simplest')).toBeInTheDocument()
+    expect(within(detail).getByText('Fastest')).toBeInTheDocument()
   })
 
   it('swaps the detail when another card is selected', async () => {

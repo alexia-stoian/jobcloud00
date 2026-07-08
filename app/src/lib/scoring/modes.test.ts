@@ -91,13 +91,19 @@ describe('CATEGORY_MODE_MAP (Task 1)', () => {
 
   it('does not contain unknown codes (classifier handles OTHER fallback)', () => {
     expect(CATEGORY_MODE_MAP['ZZ']).toBeUndefined()
-    expect(CATEGORY_MODE_MAP['M']).toBeUndefined()
+    expect(CATEGORY_MODE_MAP['QQ']).toBeUndefined()
   })
 
-  it('has no METRO class among the six counted classes', () => {
+  it('maps metro codes (M/METRO/U) to METRO', () => {
+    expect(CATEGORY_MODE_MAP['M']).toBe('METRO')
+    expect(CATEGORY_MODE_MAP['METRO']).toBe('METRO')
+    expect(CATEGORY_MODE_MAP['U']).toBe('METRO')
+  })
+
+  it('only maps to known counted classes', () => {
     const classes = new Set<ModeClass>(Object.values(CATEGORY_MODE_MAP))
     for (const c of classes) {
-      expect(['TRAIN', 'BUS', 'TRAM', 'BOAT', 'CABLE', 'OTHER']).toContain(c)
+      expect(['TRAIN', 'BUS', 'TRAM', 'METRO', 'BOAT', 'CABLE', 'OTHER']).toContain(c)
     }
   })
 })

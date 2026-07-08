@@ -1,15 +1,15 @@
 /**
  * Pure, React-free, network-free transport-type taxonomy for the ranking engine (RANK-02).
  *
- * Normalizes noisy HAFAS `section.journey.category` codes (IC/IR/S/RE/ICE/…) into the six
+ * Normalizes noisy HAFAS `section.journey.category` codes (IC/IR/S/RE/ICE/…) into the counted
  * counted mode classes (D-05) and correctly excludes walk legs from the distinct-type count
  * (D-09). This module imports ONLY TYPES from `../../api/types` — no react, no network.
  */
 
 import type { Connection, Section } from '../../api/types.ts'
 
-/** The six counted transport-type classes (D-05). */
-export type ModeClass = 'TRAIN' | 'BUS' | 'TRAM' | 'BOAT' | 'CABLE' | 'OTHER'
+/** The seven counted transport-type classes (D-05). */
+export type ModeClass = 'TRAIN' | 'BUS' | 'TRAM' | 'METRO' | 'BOAT' | 'CABLE' | 'OTHER'
 
 /** A section classification: a counted {@link ModeClass} or the display-only WALK tag (D-09). */
 export type SectionTag = ModeClass | 'WALK'
@@ -46,6 +46,10 @@ export const CATEGORY_MODE_MAP: Record<string, ModeClass> = {
   // Tram codes → TRAM
   T: 'TRAM',
   TRAM: 'TRAM',
+  // Metro / underground (e.g. Lausanne M1/M2) → METRO
+  M: 'METRO',
+  METRO: 'METRO',
+  U: 'METRO',
   // Boat → BOAT
   BAT: 'BOAT',
   // Cableway / funicular / gondola / chairlift → CABLE (D-06)
