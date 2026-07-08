@@ -221,6 +221,42 @@ Plans:
 - [x] 07-02: `fetchWeather.ts` batched Open-Meteo fetch + `useTripWeather.ts` on-demand TanStack Query hook + tests
 - [x] 07-03: `TripWeatherSection.tsx` toggle/panel + single wire-in in `DetailPanel.tsx` (marked for easy removal)
 
+### Phase 8: Trip Realtime — live delays + platform changes (OPTIONAL / deletable — isolated on `feature/trip-realtime`)
+
+**Goal**: Each leg of a selected trip surfaces real-time info the API already returns — a red "+N′" delay badge on delayed departures/arrivals, and a highlighted platform when present.
+**Depends on**: Phase 4
+**Deletability**: Feature lives in `app/src/features/realtime/` (pure `delayInfo` helper + `DelayBadge` component). The only core touch-point is a single clearly-marked block in `LegList.tsx` (an optional `connection` prop + marked badge render). Delete the folder + the marked lines to remove; nothing else changes.
+**Success Criteria**:
+
+  1. A leg whose departure/arrival has a positive `delay` shows a red "+N′" badge next to that time.
+  2. A leg with no delay (delay null/0) shows no badge (graceful, common case).
+  3. Platform/Gleis info remains shown; a changed platform is visually emphasized when the API signals it.
+  4. Feature is fully removable via the deletable pattern; the core results view is unaffected if removed.
+
+### Phase 9: Trip Occupancy — crowding indicator (OPTIONAL / deletable — isolated on `feature/trip-occupancy`)
+
+**Goal**: Each connection optionally shows a low/medium/high occupancy indicator (1st/2nd class) when the API provides `capacity1st`/`capacity2nd`.
+**Depends on**: Phase 4
+**Deletability**: Feature lives in `app/src/features/occupancy/` (pure `occupancyLook` mapper + `OccupancyIndicator` component). Core touch-points: an additive nullish `capacity1st`/`capacity2nd` on `ConnectionSchema` in `api/types.ts` (marked) + a single marked render block in `ConnectionCard.tsx`. The indicator renders ONLY when data is present (the API often returns empty). Delete folder + marked lines to remove.
+**Success Criteria**:
+
+  1. When `capacity2nd` (and/or `capacity1st`) is present, the card shows a compact occupancy indicator (low/medium/high) with an accessible label.
+  2. When capacity data is absent/empty (the common case), nothing is shown — no layout shift, no placeholder.
+  3. Feature is fully removable via the deletable pattern; the schema addition is additive and optional.
+
+### Phase 10: Trip Calendar export — .ics (OPTIONAL / deletable — isolated on `feature/trip-calendar`)
+
+**Goal**: From a selected trip the user can press "Add to calendar" to download a valid `.ics` file for the journey (start = departure, end = arrival, summary = A→B, description = legs).
+**Depends on**: Phase 4
+**Deletability**: Feature lives in `app/src/features/calendar/` (pure `buildTripIcs` generator + `downloadIcs` + `AddToCalendarButton`). The only core touch-point is a single clearly-marked block in `DetailPanel.tsx` beside the map/weather buttons. Delete folder + marked lines to remove.
+**Success Criteria**:
+
+  1. An "Add to calendar" button appears in the selected-trip detail panel.
+  2. Pressing it downloads a spec-valid `.ics` (VCALENDAR/VEVENT, DTSTART/DTEND in UTC, SUMMARY, DESCRIPTION) for the trip.
+  3. The event times match the trip's real departure/arrival; the file opens in common calendar apps.
+  4. Feature is fully removable via the deletable pattern.
+
+
 ## Progress
 
 **Execution Order:**
@@ -232,6 +268,9 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 2. Ranking / Scoring Core | 3/3 | Complete    | 2026-07-07 |
 | 3. Search UI + Autocomplete | 3/3 | Complete    | 2026-07-08 |
 | 4. Results UI (ranked list + expandable legs) | 4/4 | Complete    | 2026-07-08 |
-| 5. Resilience + Ship | 0/TBD | Not started | - |
-| 6. Trip Map (optional, branch `feature/trip-map`) | 3/3 | Built (trial) | 2026-07-08 |
-| 7. Trip Weather (optional, branch `feature/trip-weather`) | 3/3 | Built (trial) | 2026-07-08 |
+| 5. Resilience + Ship | 3.5/4 | Code complete (live deploy deferred) | 2026-07-08 |
+| 6. Trip Map (optional, branch `feature/trip-map`) | 3/3 | Kept (merged to main) | 2026-07-08 |
+| 7. Trip Weather (optional, branch `feature/trip-weather`) | 3/3 | Kept (merged to main) | 2026-07-08 |
+| 8. Trip Realtime — delays + platform (optional, `feature/trip-realtime`) | 0/1 | In progress | - |
+| 9. Trip Occupancy — crowding (optional, `feature/trip-occupancy`) | 0/1 | In progress | - |
+| 10. Trip Calendar — .ics export (optional, `feature/trip-calendar`) | 0/1 | In progress | - |
