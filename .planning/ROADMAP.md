@@ -129,15 +129,23 @@ Plans:
   4. Clicking a connection opens a master-detail panel (list left, detail right) revealing each leg (stops, times, line/mode per leg, and walking segments with durations, platform when present).
   5. App fetches and displays trips spanning a ±12h window around the requested time (SBB-style earlier/later browsing); one global best trip (best score across the whole window) is highlighted, while all trips are listed chronologically.
 
-**Plans**: TBD
+**Plans**: 4 plans
 **UI hint**: yes
 
 Plans:
 
-- [ ] 04-01: `useConnectionWindow` data-fetching hook — stitches ±12h of connections (backward + forward around the requested time) with TanStack Query caching + rate-limit-aware paging, feeds `rankConnections`
-- [ ] 04-02: `useConnections` (memoized rank of the window) + ResultsList (chronological, best highlighted) + earlier/later browsing affordance
-- [ ] 04-03: ConnectionCard (summary, "Simplest" badge, distinct-mode icon group) + ModeIcon mapping
-- [ ] 04-04: Master-detail layout (list left / detail right) + LegList expandable per-leg detail (walking segments, platform/Gleis) + responsive collapse
+**Wave 1**
+
+- [ ] 04-01-PLAN.md — `useConnectionWindow` ±12h bidirectional datetime-cursor fetch hook (fetchConnectionWindow stitcher + connectionKey dedup + TanStack Query caching/cap) + additive SectionBreakdown platform fields (RESULT-05, RESULT-03, RESIL-02)
+- [ ] 04-03-PLAN.md — ConnectionCard (summary, "Simplest" badge, no score) + ModeIconGroup + icons.tsx extension (Boat/Cable/Other/Walk + ModeIcon mapper) (RESULT-02, RANK-03)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
+- [ ] 04-02-PLAN.md — `useConnections` (memoized rankConnections over the window) + ResultsList (chronological accessible listbox, best badged in place, auto-scroll requested-time-to-top) (RESULT-01, RESULT-05, RANK-03)
+
+**Wave 3** *(blocked on Wave 2 completion)*
+
+- [ ] 04-04-PLAN.md — LegList per-leg detail (transit/walk legs, Gleis chip) + DetailPanel + ResultsRegion master-detail (responsive, best auto-selected, minimal loading/empty/failure); wire into SearchBar and delete DebugResults (RESULT-03, RESULT-04, RESULT-01, RESIL-02)
 
 ### Phase 5: Resilience + Ship
 
