@@ -26,6 +26,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 3: Search UI + Autocomplete** - Station autocomplete, swap, date/time, Leave/Arrive toggle, validation *(built next — depends only on Phase 1)*
 - [x] **Phase 4: Results UI (ranked list + expandable legs)** - Ranked cards with "Simplest" badge, mode icons, and per-leg detail *(depends on Phase 3 + Phase 2)*
 - [ ] **Phase 5: Resilience + Ship** - Loading/empty/error states, graceful API failure handling, static deploy
+- [ ] **Phase 6: Trip Map (OPTIONAL / trial)** - "Show on map" button under the trip details opens a Leaflet map with the trip drawn as a red polyline, auto-fit zoom (short trips zoom in) *(isolated on branch `feature/trip-map`; delete the branch to remove entirely)*
 
 > **Build order note (2026-07-07):** Phase 3 (search UI) is built before Phase 2 (ranking core) to get an interactive, checkable UI sooner. Phase 3 depends only on the Phase 1 API client; Phase 2 is pure, self-contained logic that is slotted in before Phase 4 (results UI), which consumes both. Phase *numbers* are unchanged — only the execution order and dependencies were adjusted.
 
@@ -169,6 +170,26 @@ Plans:
 - [ ] 05-02: Error handling (network vs 4xx/5xx/429 with backoff + retry) + ranking explanation micro-copy
 - [ ] 05-03: Static build + Netlify/Vercel deploy
 
+### Phase 6: Trip Map (OPTIONAL / trial — isolated on `feature/trip-map`)
+
+**Goal**: When a trip is selected, the user can press a button beneath the trip details to reveal a map of Switzerland with the trip drawn as a red line, auto-zoomed to the route.
+**Depends on**: Phase 4
+**Deletability**: Entire feature lives on git branch `feature/trip-map` and in the isolated `app/src/features/map/` folder. The only edit to existing code is a single clearly-marked `<TripMapSection>` mount in `DetailPanel.tsx`. To remove: delete the branch (nothing on `main` changes), or on the branch delete `features/map/` + the two marked lines in DetailPanel and run `npm uninstall leaflet react-leaflet @types/leaflet`.
+**Success Criteria** (what must be TRUE):
+
+  1. A "Show on map" button appears below the trip details in the detail panel; pressing it toggles a map.
+  2. The selected trip is drawn as a red polyline through its stops (station coordinates from the API).
+  3. The map auto-fits the route — short trips are zoomed in, not the whole country.
+  4. Removing the feature (deleting the branch) leaves the rest of the app byte-for-byte intact.
+
+**Stack**: Leaflet + react-leaflet, free OpenStreetMap tiles (no API key), client-only.
+
+Plans:
+
+- [x] 06-01: `tripGeometry.ts` pure polyline extractor (from/passList/to coords, dedup, validation) + tests
+- [x] 06-02: `TripMap.tsx` (Leaflet map, red polyline, start/end markers, auto-fit zoom) + `TripMapSection.tsx` toggle
+- [x] 06-03: Single wire-in in `DetailPanel.tsx` (marked for easy removal)
+
 ## Progress
 
 **Execution Order:**
@@ -181,3 +202,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 3. Search UI + Autocomplete | 3/3 | Complete    | 2026-07-08 |
 | 4. Results UI (ranked list + expandable legs) | 4/4 | Complete    | 2026-07-08 |
 | 5. Resilience + Ship | 0/TBD | Not started | - |
+| 6. Trip Map (optional, branch `feature/trip-map`) | 3/3 | Built (trial) | 2026-07-08 |
