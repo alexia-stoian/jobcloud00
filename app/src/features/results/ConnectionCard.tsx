@@ -36,7 +36,7 @@ export function ConnectionCard({ trip, id, selected, onSelect }: ConnectionCardP
           onSelect()
         }
       }}
-      className={`flex min-h-[44px] cursor-pointer flex-col gap-2 rounded-lg border bg-white p-4 outline-none focus-visible:ring-2 focus-visible:ring-[#EB0000] focus-visible:ring-offset-2 hover:border-slate-300 hover:bg-slate-50 ${
+      className={`flex min-h-[44px] cursor-pointer flex-col justify-center gap-2 rounded-lg border bg-white p-4 outline-none focus-visible:ring-2 focus-visible:ring-[#EB0000] focus-visible:ring-offset-2 hover:border-slate-300 hover:bg-slate-50 ${
         selected
           ? 'border-l-2 border-l-[#EB0000] border-slate-200 bg-slate-50'
           : 'border-slate-200'
