@@ -71,19 +71,6 @@ describe('ConnectionCard', () => {
     expect(screen.getByText('0 changes')).toBeInTheDocument()
   })
 
-  it('shows the Fastest badge + mode count only when the trip is best', () => {
-    const { rerender } = render(
-      <ConnectionCard trip={trip({ isBest: true })} id="c1" selected={false} onSelect={() => {}} />,
-    )
-    expect(screen.getByText('Fastest')).toBeInTheDocument()
-    expect(screen.getByText('1 mode')).toBeInTheDocument()
-
-    rerender(
-      <ConnectionCard trip={trip({ isBest: false })} id="c1" selected={false} onSelect={() => {}} />,
-    )
-    expect(screen.queryByText('Fastest')).not.toBeInTheDocument()
-  })
-
   it('never renders the internal score (D-06)', () => {
     render(<ConnectionCard trip={trip({ score: 999999 })} id="c1" selected={false} onSelect={() => {}} />)
     expect(screen.queryByText(/999999/)).not.toBeInTheDocument()

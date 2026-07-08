@@ -96,11 +96,4 @@ describe('DetailPanel', () => {
     render(<DetailPanel trip={trip()} />)
     expect(screen.getByRole('region', { name: '08:00 → 08:56' })).toBeInTheDocument()
   })
-
-  it('shows the Fastest badge only when the selected trip is best', () => {
-    const { rerender } = render(<DetailPanel trip={trip({ isBest: true })} />)
-    expect(screen.getByText('Fastest')).toBeInTheDocument()
-    rerender(<DetailPanel trip={trip({ isBest: false })} />)
-    expect(screen.queryByText('Fastest')).not.toBeInTheDocument()
-  })
 })

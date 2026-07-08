@@ -15,10 +15,10 @@ type ViewMode = 'list' | 'detail'
 /**
  * Master-detail results experience (RESULT-01/03/04, D-07/D-08). Consumes `useConnections`
  * (the ranked ±12h window). On wide screens the list (left) and detail (right) both render; on
- * narrow, tapping a card opens a full-screen DetailPanel with a Back→Results control. The best
- * (Simplest) trip is auto-selected on load so the detail is never empty (D-08) — derived via a
- * render-phase state sync (NOT a setState-in-effect). Renders the minimal loading/empty/failure
- * floors (D-01); skeletons/retry are deferred to Phase 5.
+ * narrow, tapping a card opens a full-screen DetailPanel with a Back→Results control. On a fresh
+ * search the trip departing earliest at/after the requested time is auto-selected so the detail is
+ * never empty (D-08) — derived via a render-phase state sync (NOT a setState-in-effect). Renders
+ * the minimal loading/empty/failure floors (D-01); skeletons/retry are deferred to Phase 5.
  */
 export function ResultsRegion({ params }: ResultsRegionProps) {
   const { best, all, isPending, isError } = useConnections(params)
@@ -26,11 +26,27 @@ export function ResultsRegion({ params }: ResultsRegionProps) {
   const [viewMode, setViewMode] = useState<ViewMode>('list')
   const [syncedKey, setSyncedKey] = useState<string | null>(null)
 
-  // Auto-select the best trip whenever a new result set arrives (D-08), render-phase.
-  const resultKey = best ? `${connectionCardId(best)}:${all.length}` : null
+  const requestedEpoch =
+    params && params.date && params.time
+      ? zurichWallClockToEpoch(params.date, params.time)
+      : null
+
+  // The trip to focus on a fresh search: the earliest one departing at/after the
+  // requested time (D-04). Falls back to the first trip when none is later.
+  const focusTrip =
+    all.length > 0
+      ? (requestedEpoch === null
+          ? all[0]
+          : (all.find(
+              (t) => t.departureTimestamp !== null && t.departureTimestamp >= requestedEpoch,
+            ) ?? all[0]))
+      : null
+
+  // Auto-select the focus trip whenever a new result set arrives (D-08), render-phase.
+  const resultKey = focusTrip ? `${connectionCardId(focusTrip)}:${all.length}` : null
   if (resultKey !== syncedKey) {
     setSyncedKey(resultKey)
-    setSelectedId(best ? connectionCardId(best) : null)
+    setSelectedId(focusTrip ? connectionCardId(focusTrip) : null)
     setViewMode('list')
   }
 
@@ -61,10 +77,6 @@ export function ResultsRegion({ params }: ResultsRegionProps) {
     )
   }
 
-  const requestedEpoch =
-    params.date && params.time
-      ? zurichWallClockToEpoch(params.date, params.time)
-      : null
   const selectedTrip = all.find((t) => connectionCardId(t) === selectedId) ?? best
 
   function handleSelect(id: string) {

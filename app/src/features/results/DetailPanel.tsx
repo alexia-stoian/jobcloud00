@@ -2,7 +2,7 @@ import type { RankedTrip } from '../../lib/scoring/rank.ts'
 import { formatDuration } from '../../lib/time/duration.ts'
 import { ModeIconGroup } from './ModeIconGroup.tsx'
 import { LegList } from './LegList.tsx'
-import { formatChanges, formatClock, formatModes } from './resultsText.ts'
+import { formatChanges, formatClock } from './resultsText.ts'
 
 export interface DetailPanelProps {
   trip: RankedTrip
@@ -10,9 +10,9 @@ export interface DetailPanelProps {
 
 /**
  * Detail view for the selected trip (UI-SPEC §6). Header: trip time range, total duration + N
- * changes, the mode-icon group, and the "Fastest" badge when the selected trip is best. Then a
- * `Details` section header and the {@link LegList} rendering the trip's breakdown. Labelled region
- * (aria-label = trip time range). The internal score is never rendered (D-06).
+ * changes, and the mode-icon group. Then a `Details` section header and the {@link LegList}
+ * rendering the trip's breakdown. Labelled region (aria-label = trip time range). The internal
+ * score is never rendered (D-06).
  */
 export function DetailPanel({ trip }: DetailPanelProps) {
   const timeRange = `${formatClock(trip.departureTimestamp)} → ${formatClock(trip.arrivalTimestamp)}`
@@ -30,16 +30,6 @@ export function DetailPanel({ trip }: DetailPanelProps) {
         </div>
         <div className="flex items-center gap-2">
           <ModeIconGroup connection={trip.connection} transfers={trip.transfers} />
-          {trip.isBest && (
-            <span className="flex items-center gap-2">
-              <span className="rounded-full bg-[#EB0000] px-2 py-0.5 text-[14px] font-semibold text-white">
-                Fastest
-              </span>
-              <span className="text-[14px] text-slate-500">
-                {formatModes(trip.distinctTypes)}
-              </span>
-            </span>
-          )}
         </div>
       </header>
 

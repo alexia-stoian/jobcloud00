@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { http, HttpResponse } from 'msw'
@@ -92,16 +92,15 @@ const PARAMS: ConnectionParams = {
 }
 
 describe('ResultsRegion', () => {
-  it('renders both the list and the detail, with the best trip auto-selected (D-08)', async () => {
+  it('auto-selects the trip departing earliest at/after the requested time (D-08)', async () => {
     server.use(windowHandler())
     render(<ResultsRegion params={PARAMS} />, { wrapper: makeWrapper() })
 
     expect(
       await screen.findByRole('listbox', { name: 'Connections' }),
     ).toBeInTheDocument()
-    // Best is the single-mode 10:00 trip → its detail region is shown on first render.
-    const detail = screen.getByRole('region', { name: '10:00 → 10:30' })
-    expect(within(detail).getByText('Fastest')).toBeInTheDocument()
+    // Requested time is 10:00 → the 10:00 trip is the earliest at/after it, so its detail shows.
+    expect(screen.getByRole('region', { name: '10:00 → 10:30' })).toBeInTheDocument()
   })
 
   it('swaps the detail when another card is selected', async () => {
