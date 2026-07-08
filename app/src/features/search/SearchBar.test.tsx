@@ -32,7 +32,7 @@ async function selectStation(
 }
 
 describe('SearchBar', () => {
-  it('renders From/To inputs, swap, datetime, toggle and Search button', () => {
+  it('renders From/To inputs, swap, date + time fields and Search button', () => {
     server.use(...handlers)
     render(<SearchBar />, { wrapper: makeWrapper() })
 
@@ -41,8 +41,9 @@ describe('SearchBar', () => {
     expect(
       screen.getByRole('button', { name: 'Swap start and destination' }),
     ).toBeInTheDocument()
-    expect(screen.getByLabelText('When')).toBeInTheDocument()
-    expect(screen.getByRole('radiogroup')).toBeInTheDocument()
+    expect(screen.getByLabelText('Date')).toBeInTheDocument()
+    expect(screen.getByLabelText('Leave at')).toBeInTheDocument()
+    expect(screen.queryByRole('radiogroup')).not.toBeInTheDocument()
     expect(
       screen.getByRole('button', { name: 'Search connections' }),
     ).toBeInTheDocument()
@@ -120,6 +121,21 @@ describe('SearchBar', () => {
     expect(screen.getByRole('combobox', { name: 'From' })).toHaveValue(
       'Zürich Oerlikon',
     )
+    expect(screen.getByRole('combobox', { name: 'To' })).toHaveValue('Zürich HB')
+  })
+
+  it('clears the stale text when a swap leaves one field empty (D-10)', async () => {
+    server.use(...handlers)
+    const user = userEvent.setup()
+    render(<SearchBar />, { wrapper: makeWrapper() })
+
+    await selectStation(user, 'From', 'Zür', 'Zürich HB')
+
+    await user.click(
+      screen.getByRole('button', { name: 'Swap start and destination' }),
+    )
+
+    expect(screen.getByRole('combobox', { name: 'From' })).toHaveValue('')
     expect(screen.getByRole('combobox', { name: 'To' })).toHaveValue('Zürich HB')
   })
 

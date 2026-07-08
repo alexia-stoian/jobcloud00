@@ -27,6 +27,7 @@ export function SwapButton({ onClick, disabled = false }: SwapButtonProps) {
         strokeLinejoin="round"
         aria-hidden
         focusable={false}
+        className="rotate-90"
       >
         <path d="M7 4v16M7 4 3 8M7 4l4 4" />
         <path d="M17 20V4M17 20l4-4M17 20l-4-4" />

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ConnectionParams } from '../../api/connections.ts'
 import { useConnections } from './useConnections.ts'
 import { ResultsList } from './ResultsList.tsx'
@@ -11,6 +11,8 @@ import { connectionErrorCopy } from './connectionErrorCopy.ts'
 
 export interface ResultsRegionProps {
   params: ConnectionParams | null
+  /** Notifies the parent (SearchBar) while the initial connection query is in flight. */
+  onLoadingChange?: (loading: boolean) => void
 }
 
 type ViewMode = 'list' | 'detail'
@@ -26,12 +28,20 @@ type ViewMode = 'list' | 'detail'
  * button that refetch()es and disables while in-flight (D-03/D-04), empty → distinct
  * no-connections block, ready → master-detail.
  */
-export function ResultsRegion({ params }: ResultsRegionProps) {
+export function ResultsRegion({ params, onLoadingChange }: ResultsRegionProps) {
   const { best, all, isPending, isError, error, refetch, isFetching } =
     useConnections(params)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [viewMode, setViewMode] = useState<ViewMode>('list')
   const [syncedKey, setSyncedKey] = useState<string | null>(null)
+  const prevParamsRef = useRef<ConnectionParams | null>(params)
+  const wantFocusRef = useRef(false)
+
+  // Surface the initial-load state to the SearchBar so its button can show a spinner (#8).
+  const loading = Boolean(params) && isPending
+  useEffect(() => {
+    onLoadingChange?.(loading)
+  }, [loading, onLoadingChange])
 
   const requestedEpoch =
     params && params.date && params.time
@@ -58,6 +68,20 @@ export function ResultsRegion({ params }: ResultsRegionProps) {
   }
 
   const status = deriveStatus(params, isPending, isError, all.length)
+
+  // A new search (params identity changed to non-null) queues a focus move; once it
+  // resolves to a ready master-detail, focus the auto-selected card so keyboard/SR
+  // users land on the results (#9). Ref writes in effects are allowed (no cascade).
+  useEffect(() => {
+    if (prevParamsRef.current !== params) {
+      prevParamsRef.current = params
+      if (params) wantFocusRef.current = true
+    }
+    if (status === 'ready' && wantFocusRef.current && selectedId) {
+      wantFocusRef.current = false
+      requestAnimationFrame(() => document.getElementById(selectedId)?.focus())
+    }
+  }, [params, status, selectedId])
 
   if (status === 'idle') return null
 

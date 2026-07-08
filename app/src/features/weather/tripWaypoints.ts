@@ -6,6 +6,11 @@ export interface Waypoint {
   name: string
   latitude: number
   longitude: number
+  /**
+   * Epoch seconds the traveller is at this stop — the boarding (departure) time for each mode,
+   * or the arrival time for the trip's destination. Used to fetch the forecast for that moment.
+   */
+  timestamp: number | null
 }
 
 /**
@@ -40,19 +45,22 @@ function keyOf(w: Waypoint): string {
  * The "main parts" of a trip for weather (RESULT-WEATHER): the departure station of each
  * transport mode the traveller boards — i.e. the departure of every non-walk section (each
  * mode change). The trip's final arrival is appended so the destination city is included too.
- * Waypoints without coordinates are skipped and consecutive duplicates are collapsed.
+ * Each waypoint carries the time the traveller is at that stop (boarding time, or arrival time
+ * for the destination) so the forecast can be looked up for that moment. Waypoints without
+ * coordinates are skipped and consecutive duplicates are collapsed.
  */
 export function tripWeatherWaypoints(connection: Connection): Waypoint[] {
   const out: Waypoint[] = []
   const seen = new Set<string>()
 
-  const push = (checkpoint: Checkpoint | null | undefined) => {
+  const push = (checkpoint: Checkpoint | null | undefined, timestamp: number | null) => {
     const coord = coordOf(checkpoint)
     if (!coord) return
     const w: Waypoint = {
       name: checkpoint?.station?.name ?? 'Stop',
       latitude: coord.lat,
       longitude: coord.lng,
+      timestamp,
     }
     const k = keyOf(w)
     if (seen.has(k)) return
@@ -63,10 +71,10 @@ export function tripWeatherWaypoints(connection: Connection): Waypoint[] {
   for (const section of connection.sections) {
     // Only boarded transport counts as a "mode" — walk legs are skipped.
     if (section.walk || !section.journey) continue
-    push(section.departure)
+    push(section.departure, section.departure.departureTimestamp)
   }
 
-  push(connection.to)
+  push(connection.to, connection.to.arrivalTimestamp)
 
   return out
 }

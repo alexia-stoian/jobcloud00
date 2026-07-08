@@ -119,15 +119,15 @@ describe('LegList', () => {
     expect(screen.queryByText('IC 8')).not.toBeInTheDocument()
   })
 
-  it('shows the Gleis chip when platform is present and omits it when null', () => {
+  it('shows the platform chip when platform is present and omits it when null', () => {
     const { rerender } = render(<LegList breakdown={[transitLeg()]} />)
-    expect(screen.getByText('Gl. 7')).toBeInTheDocument()
-    expect(screen.getByText('Gl. 3')).toBeInTheDocument()
+    expect(screen.getByText('Pl. 7')).toBeInTheDocument()
+    expect(screen.getByText('Pl. 3')).toBeInTheDocument()
 
     rerender(
       <LegList breakdown={[transitLeg({ departurePlatform: null, arrivalPlatform: null })]} />,
     )
-    expect(screen.queryByText(/Gl\./)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Pl\./)).not.toBeInTheDocument()
   })
 
   it('shows realtime delay badges from matching connection sections', () => {

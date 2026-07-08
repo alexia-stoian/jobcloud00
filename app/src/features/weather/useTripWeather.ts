@@ -12,7 +12,7 @@ import { fetchTripWeather } from './fetchWeather.ts'
 export function useTripWeather(connection: Connection, enabled: boolean) {
   const waypoints = tripWeatherWaypoints(connection)
   const key = waypoints
-    .map((w) => `${w.latitude.toFixed(3)},${w.longitude.toFixed(3)}`)
+    .map((w) => `${w.latitude.toFixed(3)},${w.longitude.toFixed(3)}@${w.timestamp ?? '?'}`)
     .join('|')
 
   return useQuery({

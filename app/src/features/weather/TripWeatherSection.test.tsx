@@ -16,7 +16,12 @@ function renderWithClient(ui: ReactNode) {
   return render(<QueryClientProvider client={client}>{ui}</QueryClientProvider>)
 }
 
-function checkpoint(name: string, lat: number | null, lng: number | null): Checkpoint {
+function checkpoint(
+  name: string,
+  lat: number | null,
+  lng: number | null,
+  ts: number | null = null,
+): Checkpoint {
   return {
     station: {
       id: '1',
@@ -26,8 +31,8 @@ function checkpoint(name: string, lat: number | null, lng: number | null): Check
     },
     departure: null,
     arrival: null,
-    departureTimestamp: null,
-    arrivalTimestamp: null,
+    departureTimestamp: ts,
+    arrivalTimestamp: ts,
     delay: null,
     platform: null,
   }
@@ -50,10 +55,15 @@ function section(dep: Checkpoint, arr: Checkpoint): Section {
   }
 }
 
+// 2026-07-08 14:00 / 15:00 Europe/Zurich (CEST, UTC+2).
+const T_14 = Math.floor(globalThis.Date.UTC(2026, 6, 8, 12, 0, 0) / 1000)
+const T_15 = T_14 + 3600
+const HOURS = ['2026-07-08T13:00', '2026-07-08T14:00', '2026-07-08T15:00']
+
 // Bern → Zürich HB: waypoints = [Bern (section departure), Zürich HB (connection.to)].
 function conn(): Connection {
-  const bern = checkpoint('Bern', 46.95, 7.44)
-  const zurich = checkpoint('Zürich HB', 47.38, 8.54)
+  const bern = checkpoint('Bern', 46.95, 7.44, T_14)
+  const zurich = checkpoint('Zürich HB', 47.38, 8.54, T_15)
   return {
     from: bern,
     to: zurich,
@@ -93,8 +103,8 @@ describe('TripWeatherSection', () => {
     server.use(
       http.get(WEATHER_URL, () =>
         HttpResponse.json([
-          { current: { temperature_2m: 21.4, weather_code: 0 } },
-          { current: { temperature_2m: 18.9, weather_code: 61 } },
+          { hourly: { time: HOURS, temperature_2m: [20, 21.4, 22], weather_code: [1, 0, 2] } },
+          { hourly: { time: HOURS, temperature_2m: [17, 18, 18.9], weather_code: [3, 61, 63] } },
         ]),
       ),
     )
@@ -102,8 +112,8 @@ describe('TripWeatherSection', () => {
 
     expect(await screen.findByText('Bern')).toBeInTheDocument()
     expect(screen.getByText('Zürich HB')).toBeInTheDocument()
-    expect(screen.getByText('Clear sky')).toBeInTheDocument()
     expect(screen.getByText('21°C')).toBeInTheDocument()
+    expect(screen.getByText('Weather forecast for main stops')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Try again' })).not.toBeInTheDocument()
   })
 

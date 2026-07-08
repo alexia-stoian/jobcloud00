@@ -84,6 +84,7 @@
         "/^node \\.github\\\\gsd-core\\\\bin\\\\gsd-tools\\.cjs query init\\.execute-phase 2 2>\\$null$/": {
             "approve": true,
             "matchCommandLine": true
-        }
+        },
+        "npm test": true
     }
 }

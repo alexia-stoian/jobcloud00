@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Connection } from '../../api/types.ts'
+import { formatClock } from '../results/resultsText.ts'
 import { useTripWeather } from './useTripWeather.ts'
 import { weatherLook } from './weatherCode.ts'
 
@@ -54,32 +55,43 @@ export function TripWeatherSection({ connection }: TripWeatherSectionProps) {
             <p className="text-[14px] text-slate-500">No weather available for this trip.</p>
           )}
           {!isError && !isPending && data && data.length > 0 && (
-            <ul className="flex flex-col gap-2">
-              {data.map((w, i) => {
-                const look = weatherLook(w.weatherCode)
-                return (
-                  <li
-                    key={`${w.latitude}-${w.longitude}-${i}`}
-                    className="flex items-center justify-between gap-3 text-[14px]"
-                  >
-                    <span className="flex items-center gap-2 text-slate-900">
-                      <span aria-hidden className="text-[18px]">
-                        {look.emoji}
-                      </span>
-                      <span className="font-medium">{w.name}</span>
-                    </span>
-                    <span className="text-slate-500">
-                      {look.label}
-                      {w.temperatureC !== null && (
-                        <span className="ml-2 font-semibold text-slate-900">
-                          {Math.round(w.temperatureC)}°C
+            <>
+              <p className="mb-2 text-[12px] text-slate-500">
+                Weather forecast for main stops
+              </p>
+              <ul className="flex flex-col gap-2">
+                {data.map((w, i) => {
+                  const look = weatherLook(w.weatherCode)
+                  return (
+                    <li
+                      key={`${w.latitude}-${w.longitude}-${i}`}
+                      className="flex items-center justify-between gap-3 text-[14px]"
+                    >
+                      <span className="flex items-center gap-2 text-slate-900">
+                        <span aria-hidden className="text-[18px]">
+                          {look.emoji}
                         </span>
-                      )}
-                    </span>
-                  </li>
-                )
-              })}
-            </ul>
+                        <span className="flex flex-col">
+                          <span className="font-medium">{w.name}</span>
+                          {w.timestamp !== null && (
+                            <span className="text-[12px] text-slate-500">
+                              at {formatClock(w.timestamp)}
+                            </span>
+                          )}
+                        </span>
+                      </span>
+                      <span className="text-slate-500">
+                        {w.temperatureC !== null && (
+                          <span className="font-semibold text-slate-900">
+                            {Math.round(w.temperatureC)}°C
+                          </span>
+                        )}
+                      </span>
+                    </li>
+                  )
+                })}
+              </ul>
+            </>
           )}
         </div>
       )}

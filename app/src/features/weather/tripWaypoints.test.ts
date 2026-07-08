@@ -2,7 +2,12 @@ import { describe, expect, it } from 'vitest'
 import type { Checkpoint, Connection, Section } from '../../api/types.ts'
 import { tripWeatherWaypoints } from './tripWaypoints.ts'
 
-function checkpoint(name: string, lat: number | null, lng: number | null): Checkpoint {
+function checkpoint(
+  name: string,
+  lat: number | null,
+  lng: number | null,
+  ts: number | null = null,
+): Checkpoint {
   return {
     station: {
       id: '1',
@@ -12,8 +17,8 @@ function checkpoint(name: string, lat: number | null, lng: number | null): Check
     },
     departure: null,
     arrival: null,
-    departureTimestamp: null,
-    arrivalTimestamp: null,
+    departureTimestamp: ts,
+    arrivalTimestamp: ts,
     delay: null,
     platform: null,
   }
@@ -61,9 +66,26 @@ describe('tripWeatherWaypoints', () => {
       zurich,
     )
     expect(tripWeatherWaypoints(conn)).toEqual([
-      { name: 'Bern', latitude: 46.95, longitude: 7.44 },
-      { name: 'Olten', latitude: 47.35, longitude: 7.9 },
-      { name: 'Zürich HB', latitude: 47.38, longitude: 8.54 },
+      { name: 'Bern', latitude: 46.95, longitude: 7.44, timestamp: null },
+      { name: 'Olten', latitude: 47.35, longitude: 7.9, timestamp: null },
+      { name: 'Zürich HB', latitude: 47.38, longitude: 8.54, timestamp: null },
+    ])
+  })
+
+  it('captures the boarding time of each mode and the arrival time at the destination', () => {
+    const bern = checkpoint('Bern', 46.95, 7.44, 1000)
+    const olten = checkpoint('Olten', 47.35, 7.9, 2000)
+    const zurich = checkpoint('Zürich HB', 47.38, 8.54, 3000)
+    const conn = connection(
+      [section(bern, olten), section(olten, zurich)],
+      bern,
+      zurich,
+    )
+    // Boarding stations use their departure time; destination uses connection.to arrival time.
+    expect(tripWeatherWaypoints(conn)).toEqual([
+      { name: 'Bern', latitude: 46.95, longitude: 7.44, timestamp: 1000 },
+      { name: 'Olten', latitude: 47.35, longitude: 7.9, timestamp: 2000 },
+      { name: 'Zürich HB', latitude: 47.38, longitude: 8.54, timestamp: 3000 },
     ])
   })
 
@@ -74,8 +96,8 @@ describe('tripWeatherWaypoints', () => {
     // walk A→B, then train B→C
     const conn = connection([section(a, b, true), section(b, c)], a, c)
     expect(tripWeatherWaypoints(conn)).toEqual([
-      { name: 'B', latitude: 46.1, longitude: 7.1 },
-      { name: 'C', latitude: 46.2, longitude: 7.2 },
+      { name: 'B', latitude: 46.1, longitude: 7.1, timestamp: null },
+      { name: 'C', latitude: 46.2, longitude: 7.2, timestamp: null },
     ])
   })
 
@@ -85,8 +107,8 @@ describe('tripWeatherWaypoints', () => {
     // A→B then B→B (destination equals last boarding point)
     const conn = connection([section(a, b), section(b, b)], a, b)
     expect(tripWeatherWaypoints(conn)).toEqual([
-      { name: 'A', latitude: 46.0, longitude: 7.0 },
-      { name: 'B', latitude: 46.5, longitude: 7.5 },
+      { name: 'A', latitude: 46.0, longitude: 7.0, timestamp: null },
+      { name: 'B', latitude: 46.5, longitude: 7.5, timestamp: null },
     ])
   })
 
@@ -96,8 +118,8 @@ describe('tripWeatherWaypoints', () => {
     const c = checkpoint('C', 46.2, 7.2)
     const conn = connection([section(a, bad), section(bad, c)], a, c)
     expect(tripWeatherWaypoints(conn)).toEqual([
-      { name: 'A', latitude: 46.0, longitude: 7.0 },
-      { name: 'C', latitude: 46.2, longitude: 7.2 },
+      { name: 'A', latitude: 46.0, longitude: 7.0, timestamp: null },
+      { name: 'C', latitude: 46.2, longitude: 7.2, timestamp: null },
     ])
   })
 

@@ -18,7 +18,7 @@ function PlatformChip({ platform }: { platform: string | null }) {
 
   return (
     <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[14px] text-slate-500">
-      Gl. {platform}
+      Pl. {platform}
     </span>
   )
 }
@@ -26,7 +26,7 @@ function PlatformChip({ platform }: { platform: string | null }) {
 /**
  * Vertical per-leg timeline rendering a trip's `breakdown` directly (D-10, RESULT-03) — no
  * re-derivation. Transit legs show mode/line tag, from/to stations, times, per-leg duration and
- * a `Gl. {platform}` chip when platform data is present. Walk legs render as a visually distinct
+ * a `Pl. {platform}` chip when platform data is present. Walk legs render as a visually distinct
  * dashed, muted `Walk {n} min` segment (no line tag, no colored icon).
  */
 export function LegList({ breakdown, connection }: LegListProps) {

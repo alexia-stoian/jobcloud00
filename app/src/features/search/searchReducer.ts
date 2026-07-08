@@ -1,5 +1,5 @@
 import type { Station } from '../../api/types.ts'
-import { nowDatetimeLocal } from './datetime.ts'
+import { midnightDatetimeLocal } from './datetime.ts'
 
 export interface SearchErrors {
   from?: string
@@ -12,7 +12,6 @@ export interface SearchState {
   toId: string | null
   toName: string
   datetime: string
-  isArrivalTime: 0 | 1
   errors: SearchErrors
 }
 
@@ -21,7 +20,6 @@ export type SearchAction =
   | { type: 'SET_TO'; payload: Station | null }
   | { type: 'SWAP' }
   | { type: 'SET_DATETIME'; payload: string }
-  | { type: 'SET_MODE'; payload: 0 | 1 }
   | { type: 'SUBMIT_ATTEMPT' }
 
 // Exact copy sourced from the 03-UI-SPEC Copywriting Contract.
@@ -38,8 +36,7 @@ export function initialSearchState(now?: Date): SearchState {
     fromName: '',
     toId: null,
     toName: '',
-    datetime: nowDatetimeLocal(now),
-    isArrivalTime: 0,
+    datetime: midnightDatetimeLocal(now),
     errors: {},
   }
 }
@@ -98,8 +95,6 @@ export function searchReducer(
       }
     case 'SET_DATETIME':
       return { ...state, datetime: action.payload }
-    case 'SET_MODE':
-      return { ...state, isArrivalTime: action.payload }
     case 'SUBMIT_ATTEMPT':
       return { ...state, errors: validateSearch(state) }
     default:

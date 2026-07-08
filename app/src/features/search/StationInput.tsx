@@ -37,19 +37,28 @@ export function StationInput({
   const [prevSelectedId, setPrevSelectedId] = useState(
     selectedStation?.id ?? null,
   )
+  const [prevSelectedName, setPrevSelectedName] = useState(
+    selectedStation?.name ?? '',
+  )
   const uid = useId()
   const listboxId = `${inputId}-listbox`
   const optionId = (index: number) => `${inputId}-opt-${index}`
 
   // Reflect an externally-set selection (e.g. a reducer SWAP) in the display
   // text using the render-phase "adjust state on prop change" pattern — no
-  // effect, no cascading render. When the selection is cleared we leave the
-  // field as the user left it so live typing is never clobbered.
+  // effect, no cascading render.
   const currentSelectedId = selectedStation?.id ?? null
   if (currentSelectedId !== prevSelectedId) {
     setPrevSelectedId(currentSelectedId)
+    setPrevSelectedName(selectedStation?.name ?? '')
     if (selectedStation?.name) {
+      // A new station arrived from the parent — mirror it in the field.
       setText(selectedStation.name)
+    } else if (text === prevSelectedName) {
+      // The selection was cleared externally (e.g. a SWAP left this side
+      // empty) and the field still shows the old resolved name, so clear it.
+      // If the text differs, the user is mid-typing — leave it untouched.
+      setText('')
     }
   }
 

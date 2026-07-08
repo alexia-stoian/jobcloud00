@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { nowDatetimeLocal } from './datetime.ts'
+import { midnightDatetimeLocal, nowDatetimeLocal } from './datetime.ts'
 
 describe('nowDatetimeLocal', () => {
   it('formats a Date as local YYYY-MM-DDTHH:mm, dropping seconds', () => {
@@ -16,6 +16,20 @@ describe('nowDatetimeLocal', () => {
   it('handles midnight correctly', () => {
     expect(nowDatetimeLocal(new Date(2026, 11, 31, 0, 0))).toBe(
       '2026-12-31T00:00',
+    )
+  })
+})
+
+describe('midnightDatetimeLocal', () => {
+  it('keeps today\'s date but pins the time to 00:00', () => {
+    expect(midnightDatetimeLocal(new Date(2026, 6, 7, 16, 5, 42))).toBe(
+      '2026-07-07T00:00',
+    )
+  })
+
+  it('zero-pads single-digit month and day', () => {
+    expect(midnightDatetimeLocal(new Date(2026, 0, 3, 23, 59))).toBe(
+      '2026-01-03T00:00',
     )
   })
 })

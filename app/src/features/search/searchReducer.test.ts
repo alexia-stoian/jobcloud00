@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Station } from '../../api/types.ts'
-import { nowDatetimeLocal } from './datetime.ts'
+import { midnightDatetimeLocal } from './datetime.ts'
 import {
   canSubmit,
   initialSearchState,
@@ -24,16 +24,16 @@ function base(overrides: Partial<SearchState> = {}): SearchState {
 }
 
 describe('initialSearchState', () => {
-  it('seeds datetime with nowDatetimeLocal(now) (default-to-now, D-08/SC3)', () => {
+  it('seeds datetime with today at midnight (default 00:00, D-08/SC3)', () => {
     const now = new Date(2026, 6, 7, 16, 5)
-    expect(initialSearchState(now).datetime).toBe(nowDatetimeLocal(now))
+    expect(initialSearchState(now).datetime).toBe(midnightDatetimeLocal(now))
+    expect(initialSearchState(now).datetime).toBe('2026-07-07T00:00')
   })
 
-  it('starts with null ids, Leave mode (0), and no errors', () => {
+  it('starts with null ids and no errors', () => {
     const s = initialSearchState(new Date(2026, 6, 7, 16, 5))
     expect(s.fromId).toBeNull()
     expect(s.toId).toBeNull()
-    expect(s.isArrivalTime).toBe(0)
     expect(s.errors).toEqual({})
   })
 })
@@ -71,14 +71,12 @@ describe('searchReducer', () => {
     expect(swapped.toName).toBe('Zürich HB')
   })
 
-  it('SET_DATETIME updates datetime; SET_MODE sets isArrivalTime', () => {
-    let s = searchReducer(base(), {
+  it('SET_DATETIME updates datetime', () => {
+    const s = searchReducer(base(), {
       type: 'SET_DATETIME',
       payload: '2026-08-01T09:30',
     })
     expect(s.datetime).toBe('2026-08-01T09:30')
-    s = searchReducer(s, { type: 'SET_MODE', payload: 1 })
-    expect(s.isArrivalTime).toBe(1)
   })
 
   it('SUBMIT_ATTEMPT with empty fromId yields errors.from = "Add a starting station."', () => {

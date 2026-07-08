@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef, type KeyboardEvent } from 'react'
 import type { RankedTrip } from '../../lib/scoring/rank.ts'
 import { ConnectionCard } from './ConnectionCard.tsx'
-import { connectionCardId } from './resultsText.ts'
+import { DayDivider } from './DayDivider.tsx'
+import { connectionCardId, zurichDayKey } from './resultsText.ts'
 
 export interface ResultsListProps {
   all: RankedTrip[]
@@ -49,6 +50,37 @@ export function ResultsList({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scrollKey])
 
+  // Keyboard nav changes the selected card via roving tabindex. The browser only
+  // auto-scrolls the focused element, and focus-triggered scrolling proved unreliable
+  // inside this bounded (`max-h`/overflow) container, so we scroll the selected card
+  // into view explicitly with container-relative math (never scrollIntoView, which can
+  // also scroll the page). Only adjusts when the card sits outside the visible band, so
+  // clicks and the initial auto-select don't cause jumps. Focus follows for a11y when
+  // the user is already navigating within the list (never steals focus while typing).
+  useLayoutEffect(() => {
+    const container = containerRef.current
+    if (!container || !selectedId) return
+    const target = container.querySelector<HTMLElement>(`#${CSS.escape(selectedId)}`)
+    if (!target) return
+
+    const focusInList = container.contains(document.activeElement)
+
+    const top = target.offsetTop - container.offsetTop
+    const bottom = top + target.offsetHeight
+    const viewTop = container.scrollTop
+    const viewBottom = viewTop + container.clientHeight
+
+    if (top < viewTop) {
+      container.scrollTop = top
+    } else if (bottom > viewBottom) {
+      container.scrollTop = bottom - container.clientHeight
+    }
+
+    if (focusInList && target !== document.activeElement) {
+      target.focus({ preventScroll: true })
+    }
+  }, [selectedId])
+
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (all.length === 0) return
     const currentIndex = all.findIndex((t) => connectionCardId(t) === selectedId)
@@ -83,16 +115,28 @@ export function ResultsList({
       onKeyDown={handleKeyDown}
       className="flex max-h-[70vh] flex-col gap-6 overflow-y-auto pr-1"
     >
-      {all.map((trip) => {
+      {all.map((trip, i) => {
         const id = connectionCardId(trip)
+        const prev = i > 0 ? all[i - 1] : null
+        const showDivider =
+          prev != null &&
+          zurichDayKey(trip.departureTimestamp) !==
+            zurichDayKey(prev.departureTimestamp)
         return (
-          <ConnectionCard
-            key={id}
-            trip={trip}
-            id={id}
-            selected={id === selectedId}
-            onSelect={() => onSelect(id)}
-          />
+          <div key={id} className="flex flex-col gap-6">
+            {showDivider && (
+              <DayDivider
+                beforeEpoch={prev.departureTimestamp}
+                afterEpoch={trip.departureTimestamp}
+              />
+            )}
+            <ConnectionCard
+              trip={trip}
+              id={id}
+              selected={id === selectedId}
+              onSelect={() => onSelect(id)}
+            />
+          </div>
         )
       })}
     </div>

@@ -133,4 +133,44 @@ describe('ResultsList', () => {
 
     expect(scrollTopWrites).toBeGreaterThan(0)
   })
+
+  it('inserts a day divider between trips that cross midnight (Europe/Zurich)', () => {
+    // 23:30 Zurich (21:30 UTC in July, CEST) and the next trip at 00:30 the next day.
+    const lateNight = Date.UTC(2026, 6, 7, 21, 30) / 1000
+    const nextDay = lateNight + HOUR // 22:30 UTC → 00:30 Zurich, 8 Jul
+    const all = rankConnections([
+      makeConn(lateNight, ['IC']),
+      makeConn(nextDay, ['IC']),
+    ]).all
+
+    render(
+      <Harness all={all} requestedEpoch={lateNight} initialSelected={connectionCardId(all[0]!)} />,
+    )
+
+    const divider = screen.getByRole('separator', { hidden: true })
+    expect(divider).toHaveTextContent('7 Jul')
+    expect(divider).toHaveTextContent('8 Jul')
+  })
+
+  it('moves focus to the newly selected card during keyboard nav (scroll-follow)', () => {
+    const all = rankedTrips()
+    render(<Harness all={all} requestedEpoch={BASE} initialSelected={connectionCardId(all[0]!)} />)
+    const options = screen.getAllByRole('option')
+
+    // Simulate the user already navigating within the list.
+    options[0]!.focus()
+    expect(document.activeElement).toBe(options[0])
+
+    const listbox = screen.getByRole('listbox')
+    fireEvent.keyDown(listbox, { key: 'ArrowDown' })
+
+    // Focus follows the selection so the browser scrolls the card into view.
+    expect(document.activeElement).toBe(screen.getAllByRole('option')[1])
+  })
+
+  it('renders no day divider when all trips are on the same day', () => {
+    const all = rankedTrips()
+    render(<Harness all={all} requestedEpoch={BASE} initialSelected={connectionCardId(all[0]!)} />)
+    expect(screen.queryByRole('separator', { hidden: true })).not.toBeInTheDocument()
+  })
 })

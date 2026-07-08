@@ -173,3 +173,12 @@ export function SearchIcon({
     </svg>
   )
 }
+
+/** Spinning loader glyph shown on the Search button while a search is in flight. */
+export function Spinner({ size = 20, className = 'text-current', ...rest }: IconProps) {
+  return (
+    <svg {...baseProps({ size, className: `animate-spin ${className}`, ...rest })}>
+      <path d="M12 3a9 9 0 1 0 9 9" />
+    </svg>
+  )
+}
